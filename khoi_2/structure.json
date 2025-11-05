@@ -1,0 +1,2057 @@
+{
+    "khoi": 2,
+    "structure": [
+        {
+            "id": "L1",
+            "index": 1,
+            "title": "Phòng tránh xâm hại (tiết 1)",
+            "content": {
+                "files": [
+                    "Phòng tránh xâm hại (tiết 1).zip",
+                    "Phòng tránh xâm hại_hd.zip",
+                    "Phòng tránh xâm hại (tiết 1).png"
+                ]
+            },
+            "original_month": 9,
+            "visible_in_months": [
+                9
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh xâm hại (tiết 1)"
+        },
+        {
+            "id": "L2",
+            "index": 2,
+            "title": "Phòng tránh xâm hại (tiết 2)",
+            "content": {
+                "files": [
+                    "Phòng tránh xâm hại (tiết 2).zip",
+                    "Phòng tránh xâm hại tiết 2_hd.zip",
+                    "Phòng tránh xâm hại (tiết 2).png"
+                ]
+            },
+            "original_month": 9,
+            "visible_in_months": [
+                9
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh xâm hại (tiết 2)"
+        },
+        {
+            "id": "L73",
+            "index": 3,
+            "title": "Kỹ năng phòng tránh bắt cóc ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Kỹ năng phòng tránh bắt cóc.zip",
+                    "Kỹ năng phòng tránh bắt cóc_hd.zip",
+                    "Kỹ năng phòng tránh bắt cóc.png"
+                ]
+            },
+            "original_month": 9,
+            "visible_in_months": [
+                9
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng phòng tránh bắt cóc ( Tiết 1 )"
+        },
+        {
+            "id": "L3",
+            "index": 4,
+            "title": "Kỹ năng phòng tránh bắt cóc ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Kỹ năng phòng tránh bắt cóc.zip",
+                    "Kỹ năng phòng tránh bắt cóc tiết 2_hd.zip",
+                    "Kỹ năng phòng tránh bắt cóc.png"
+                ]
+            },
+            "original_month": 9,
+            "visible_in_months": [
+                9
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng phòng tránh bắt cóc ( Tiết 2 )"
+        },
+        {
+            "id": "L4",
+            "index": 5,
+            "title": "Kỹ năng tự lập ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Kỹ năng tự lập.zip",
+                    "Kỹ năng tự lập_hd.zip",
+                    "Kỹ năng tự lập.png"
+                ]
+            },
+            "original_month": 9,
+            "visible_in_months": [
+                9
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng tự lập ( Tiết 1 )"
+        },
+        {
+            "id": "L74",
+            "index": 6,
+            "title": "Kỹ năng tự lập ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Kỹ năng tự lập.zip",
+                    "Kỹ năng tự lập tiết 2_hd.zip",
+                    "Kỹ năng tự lập.png"
+                ]
+            },
+            "original_month": 9,
+            "visible_in_months": [
+                9
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng tự lập ( Tiết 2 )"
+        },
+        {
+            "id": "L5",
+            "index": 7,
+            "title": "Giá trị yêu thương ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Giá trị yêu thương.zip",
+                    "Giá trị yêu thương_hd.zip",
+                    "Giá trị yêu thương.png"
+                ]
+            },
+            "original_month": 9,
+            "visible_in_months": [
+                9
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Giá trị yêu thương ( Tiết 1 )"
+        },
+        {
+            "id": "L75",
+            "index": 8,
+            "title": "Giá trị yêu thương ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Giá trị yêu thương.zip",
+                    "Giá trị yêu thương tiết 2_hd.zip",
+                    "Giá trị yêu thương.png"
+                ]
+            },
+            "original_month": 9,
+            "visible_in_months": [
+                9
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Giá trị yêu thương ( Tiết 2 )"
+        },
+        {
+            "id": "L6",
+            "index": 9,
+            "title": "Phòng tránh sốt xuất huyết",
+            "content": {
+                "files": [
+                    "Phòng tránh sốt xuất huyết.zip",
+                    "Phòng tránh sốt xuất huyết_hd.zip",
+                    "Phòng tránh sốt xuất huyết.png"
+                ]
+            },
+            "original_month": 9,
+            "visible_in_months": [
+                9
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh sốt xuất huyết."
+        },
+        {
+            "id": "L7",
+            "index": 10,
+            "title": "Phòng tránh hóc dị vật",
+            "content": {
+                "files": [
+                    "Phòng tránh hóc dị vật.zip",
+                    "Phòng tránh hóc dị vật_hd.zip",
+                    "Phòng tránh hóc dị vật.png"
+                ]
+            },
+            "original_month": 9,
+            "visible_in_months": [
+                9
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh hóc dị vật."
+        },
+        {
+            "id": "L8",
+            "index": 11,
+            "title": "Giá trị trung thực ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Giá trị trung thực.zip",
+                    "Giá trị trung thực_hd.zip",
+                    "Giá trị trung thực.png"
+                ]
+            },
+            "original_month": 9,
+            "visible_in_months": [
+                9
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Giá trị trung thực ( Tiết 1 )"
+        },
+        {
+            "id": "L76",
+            "index": 12,
+            "title": "Giá trị trung thực ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Giá trị trung thực.zip",
+                    "Giá trị trung thực tiết 2_hd.zip",
+                    "Giá trị trung thực.png"
+                ]
+            },
+            "original_month": 9,
+            "visible_in_months": [
+                9
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Giá trị trung thực ( Tiết 2 )"
+        },
+        {
+            "id": "L9",
+            "index": 13,
+            "title": "Phòng tránh và xử trí khi bị con vật cắn ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Phòng tránh và xử trí khi bị con vật cắn.zip",
+                    "Phòng tránh và xử trí khi bị con vật cắn_hd.zip",
+                    "Phòng tránh và xử trí khi bị con vật cắn.png"
+                ]
+            },
+            "original_month": 10,
+            "visible_in_months": [
+                10
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh và xử trí khi bị con vật cắn ( Tiết 1 )"
+        },
+        {
+            "id": "L77",
+            "index": 14,
+            "title": "Phòng tránh và xử trí khi bị con vật cắn ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Phòng tránh và xử trí khi bị con vật cắn.zip",
+                    "Phòng tránh và xử trí khi bị con vật cắn tiết 2_hd.zip",
+                    "Phòng tránh và xử trí khi bị con vật cắn.png"
+                ]
+            },
+            "original_month": 10,
+            "visible_in_months": [
+                10
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh và xử trí khi bị con vật cắn ( Tiết 2 )"
+        },
+        {
+            "id": "L10",
+            "index": 15,
+            "title": "Phân loại rác thải",
+            "content": {
+                "files": [
+                    "Phân loại rác thải.zip",
+                    "Phân loại rác thải_hd.zip",
+                    "Phân loại rác thải.png"
+                ]
+            },
+            "original_month": 10,
+            "visible_in_months": [
+                10
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Phân loại rác thải."
+        },
+        {
+            "id": "L11",
+            "index": 16,
+            "title": "Kỹ năng làm việc nhóm ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Kỹ năng làm việc nhóm.zip",
+                    "Kỹ năng làm việc nhóm_hd.zip",
+                    "Kỹ năng làm việc nhóm.png"
+                ]
+            },
+            "original_month": 10,
+            "visible_in_months": [
+                10
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng làm việc nhóm ( Tiết 1 )"
+        },
+        {
+            "id": "L78",
+            "index": 17,
+            "title": "Kỹ năng làm việc nhóm ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Kỹ năng làm việc nhóm.zip",
+                    "Kỹ năng làm việc nhóm tiết 2_hd.zip",
+                    "Kỹ năng làm việc nhóm.png"
+                ]
+            },
+            "original_month": 10,
+            "visible_in_months": [
+                10
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng làm việc nhóm ( Tiết 2 )"
+        },
+        {
+            "id": "L12",
+            "index": 18,
+            "title": "Kỹ năng giải quyết mâu thuẫn",
+            "content": {
+                "files": [
+                    "Kỹ năng giải quyết mâu thuẫn.zip",
+                    "Kỹ năng giải quyết mâu thuẫn_hd.zip",
+                    "Kỹ năng giải quyết mâu thuẫn.png"
+                ]
+            },
+            "original_month": 10,
+            "visible_in_months": [
+                10
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng giải quyết mâu thuẫn."
+        },
+        {
+            "id": "L13",
+            "index": 19,
+            "title": "Kỹ năng giao tiếp ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Kỹ năng giao tiếp.zip",
+                    "Kỹ năng giao tiếp_hd.zip",
+                    "Kỹ năng giao tiếp.png"
+                ]
+            },
+            "original_month": 10,
+            "visible_in_months": [
+                10
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng giao tiếp ( Tiết 1 )"
+        },
+        {
+            "id": "L79",
+            "index": 20,
+            "title": "Kỹ năng giao tiếp ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Kỹ năng giao tiếp.zip",
+                    "Kỹ năng giao tiếp tiết 2_hd.zip",
+                    "Kỹ năng giao tiếp.png"
+                ]
+            },
+            "original_month": 10,
+            "visible_in_months": [
+                10
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng giao tiếp ( Tiết 2 )"
+        },
+        {
+            "id": "L14",
+            "index": 21,
+            "title": "Kỹ năng cảm thông chia sẻ ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Kỹ năng cảm thông chia sẻ.zip",
+                    "Kỹ năng cảm thông chia sẻ_hd.zip",
+                    "Kỹ năng cảm thông chia sẻ.png"
+                ]
+            },
+            "original_month": 10,
+            "visible_in_months": [
+                10
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng cảm thông chia sẻ ( Tiết 1 )"
+        },
+        {
+            "id": "L80",
+            "index": 22,
+            "title": "Kỹ năng cảm thông chia sẻ ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Kỹ năng cảm thông chia sẻ.zip",
+                    "Kỹ năng cảm thông chia sẻ tiết 2_hd.zip",
+                    "Kỹ năng cảm thông chia sẻ.png"
+                ]
+            },
+            "original_month": 10,
+            "visible_in_months": [
+                10
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng cảm thông chia sẻ ( Tiết 2 )"
+        },
+        {
+            "id": "L15",
+            "index": 23,
+            "title": "KN khám phá thiên nhiên (tiết 1)",
+            "content": {
+                "files": [
+                    "KN khám phá thiên nhiên (tiết 1).zip",
+                    "KN khám phá thiên nhiên_hd.zip",
+                    "KN khám phá thiên nhiên (tiết 1).png"
+                ]
+            },
+            "original_month": 10,
+            "visible_in_months": [
+                10
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "KN khám phá thiên nhiên (tiết 1)."
+        },
+        {
+            "id": "L16",
+            "index": 24,
+            "title": "KN khám phá thiên nhiên (tiết 2)",
+            "content": {
+                "files": [
+                    "KN khám phá thiên nhiên (tiết 2).zip",
+                    "KN khám phá thiên nhiên tiết 2_hd.zip",
+                    "KN khám phá thiên nhiên (tiết 2).png"
+                ]
+            },
+            "original_month": 10,
+            "visible_in_months": [
+                10
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "KN khám phá thiên nhiên (tiết 2)."
+        },
+        {
+            "id": "L17",
+            "index": 25,
+            "title": "Kỹ năng tiết kiệm nước",
+            "content": {
+                "files": [
+                    "Kỹ năng tiết kiệm nước.zip",
+                    "Kỹ năng tiết kiệm nước_hd.zip",
+                    "Kỹ năng tiết kiệm nước.png"
+                ]
+            },
+            "original_month": 11,
+            "visible_in_months": [
+                11
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng tiết kiệm nước."
+        },
+        {
+            "id": "L18",
+            "index": 26,
+            "title": "Tri ân Thầy Cô ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Tri ân Thầy Cô.zip",
+                    "Tri ân Thầy Cô_hd.zip",
+                    "Tri ân Thầy Cô.png"
+                ]
+            },
+            "original_month": 11,
+            "visible_in_months": [
+                11
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Tri ân Thầy Cô ( Tiết 1 )"
+        },
+        {
+            "id": "L81",
+            "index": 27,
+            "title": "Tri ân Thầy Cô ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Tri ân Thầy Cô.zip",
+                    "Tri ân Thầy Cô tiết 2_hd.zip",
+                    "Tri ân Thầy Cô.png"
+                ]
+            },
+            "original_month": 11,
+            "visible_in_months": [
+                11
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Tri ân Thầy Cô ( Tiết 2 )"
+        },
+        {
+            "id": "L19",
+            "index": 28,
+            "title": "Lựa chọn thực phẩm giàu dinh dưỡng ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Lựa chọn thực phẩm giàu dinh dưỡng.zip",
+                    "Lựa chọn thực phẩm giàu dinh dưỡng_hd.zip",
+                    "Lựa chọn thực phẩm giàu dinh dưỡng.png"
+                ]
+            },
+            "original_month": 11,
+            "visible_in_months": [
+                11
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Lựa chọn thực phẩm giàu dinh dưỡng ( Tiết 1 )"
+        },
+        {
+            "id": "L82",
+            "index": 29,
+            "title": "Lựa chọn thực phẩm giàu dinh dưỡng ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Lựa chọn thực phẩm giàu dinh dưỡng.zip",
+                    "Lựa chọn thực phẩm giàu dinh dưỡng tiết 2_hd.zip",
+                    "Lựa chọn thực phẩm giàu dinh dưỡng.png"
+                ]
+            },
+            "original_month": 11,
+            "visible_in_months": [
+                11
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Lựa chọn thực phẩm giàu dinh dưỡng ( Tiết 2 )"
+        },
+        {
+            "id": "L20",
+            "index": 30,
+            "title": "An toàn giao thông",
+            "content": {
+                "files": [
+                    "An toàn giao thông.zip",
+                    "An toàn giao thông_hd.zip",
+                    "An toàn giao thông.png"
+                ]
+            },
+            "original_month": 11,
+            "visible_in_months": [
+                11
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "An toàn giao thông."
+        },
+        {
+            "id": "L21",
+            "index": 31,
+            "title": "Cơ thể cần gì vào buổi sáng",
+            "content": {
+                "files": [
+                    "Cơ thể cần gì vào buổi sáng.zip",
+                    "Cơ thể cần gì vào buổi sáng_hd.zip",
+                    "Cơ thể cần gì vào buổi sáng.png"
+                ]
+            },
+            "original_month": 11,
+            "visible_in_months": [
+                11
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Cơ thể cần gì vào buổi sáng."
+        },
+        {
+            "id": "L22",
+            "index": 32,
+            "title": "Kỹ năng lắng nghe tích cực ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Kỹ năng lắng nghe tích cực.zip",
+                    "Kỹ năng lắng nghe tích cực_hd.zip",
+                    "Kỹ năng lắng nghe tích cực.png"
+                ]
+            },
+            "original_month": 11,
+            "visible_in_months": [
+                11
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng lắng nghe tích cực ( Tiết 1 )"
+        },
+        {
+            "id": "L83",
+            "index": 33,
+            "title": "Kỹ năng lắng nghe tích cực ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Kỹ năng lắng nghe tích cực.zip",
+                    "Kỹ năng lắng nghe tích cực tiết 2_hd.zip",
+                    "Kỹ năng lắng nghe tích cực.png"
+                ]
+            },
+            "original_month": 11,
+            "visible_in_months": [
+                11
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng lắng nghe tích cực ( Tiết 2 )"
+        },
+        {
+            "id": "L23",
+            "index": 34,
+            "title": "Phòng tránh vật sắc nhọn",
+            "content": {
+                "files": [
+                    "Phòng tránh vật sắc nhọn.zip",
+                    "Phòng tránh vật sắc nhọn_hd.zip",
+                    "Phòng tránh vật sắc nhọn.png"
+                ]
+            },
+            "original_month": 11,
+            "visible_in_months": [
+                11
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh vật sắc nhọn."
+        },
+        {
+            "id": "L24",
+            "index": 35,
+            "title": "Tránh xa nơi nguy hiểm ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Tránh xa nơi nguy hiểm.zip",
+                    "Tránh xa nơi nguy hiểm_hd.zip",
+                    "Tránh xa nơi nguy hiểm.png"
+                ]
+            },
+            "original_month": 11,
+            "visible_in_months": [
+                11
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Tránh xa nơi nguy hiểm ( Tiết 1 )"
+        },
+        {
+            "id": "L84",
+            "index": 36,
+            "title": "Tránh xa nơi nguy hiểm ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Tránh xa nơi nguy hiểm.zip",
+                    "Tránh xa nơi nguy hiểm tiết 2_hd.zip",
+                    "Tránh xa nơi nguy hiểm.png"
+                ]
+            },
+            "original_month": 11,
+            "visible_in_months": [
+                11
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Tránh xa nơi nguy hiểm ( Tiết 2 )"
+        },
+        {
+            "id": "L25",
+            "index": 37,
+            "title": "Phòng tránh các bệnh ở trẻ nhỏ ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Phòng tránh các bệnh ở trẻ nhỏ.zip",
+                    "Phòng tránh các bệnh ở trẻ nhỏ_hd.zip",
+                    "Phòng tránh các bệnh ở trẻ nhỏ.png"
+                ]
+            },
+            "original_month": 12,
+            "visible_in_months": [
+                12
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh các bệnh ở trẻ nhỏ ( Tiết 1 )"
+        },
+        {
+            "id": "L85",
+            "index": 38,
+            "title": "Phòng tránh các bệnh ở trẻ nhỏ ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Phòng tránh các bệnh ở trẻ nhỏ.zip",
+                    "Phòng tránh các bệnh ở trẻ nhỏ tiết 2_hd.zip",
+                    "Phòng tránh các bệnh ở trẻ nhỏ.png"
+                ]
+            },
+            "original_month": 12,
+            "visible_in_months": [
+                12
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh các bệnh ở trẻ nhỏ ( Tiết 2 )"
+        },
+        {
+            "id": "L26",
+            "index": 39,
+            "title": "Phòng tránh điện giật",
+            "content": {
+                "files": [
+                    "Phòng tránh điện giật.zip",
+                    "Phòng tránh điện giật_hd.zip",
+                    "Phòng tránh điện giật.png"
+                ]
+            },
+            "original_month": 12,
+            "visible_in_months": [
+                12
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh điện giật."
+        },
+        {
+            "id": "L27",
+            "index": 40,
+            "title": "An toàn khi thay đồ nơi công cộng",
+            "content": {
+                "files": [
+                    "An toàn khi thay đồ nơi công cộng.zip",
+                    "An toàn khi thay đồ nơi công cộng_hd.zip",
+                    "An toàn khi thay đồ nơi công cộng.png"
+                ]
+            },
+            "original_month": 12,
+            "visible_in_months": [
+                12
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "An toàn khi thay đồ nơi công cộng."
+        },
+        {
+            "id": "L28",
+            "index": 41,
+            "title": "Bài học từ sai lầm ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Bài học từ sai lầm.zip",
+                    "Bài học từ sai lầm_hd.zip",
+                    "Bài học từ sai lầm.png"
+                ]
+            },
+            "original_month": 12,
+            "visible_in_months": [
+                12
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Bài học từ sai lầm ( Tiết 1 )"
+        },
+        {
+            "id": "L86",
+            "index": 42,
+            "title": "Bài học từ sai lầm ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Bài học từ sai lầm.zip",
+                    "Bài học từ sai lầm tiết 2_hd.zip",
+                    "Bài học từ sai lầm.png"
+                ]
+            },
+            "original_month": 12,
+            "visible_in_months": [
+                12
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Bài học từ sai lầm ( Tiết 2 )"
+        },
+        {
+            "id": "L29",
+            "index": 43,
+            "title": "Kỹ năng mua đồ trong siêu thị ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Kỹ năng mua đồ trong siêu thị.zip",
+                    "Kỹ năng mua đồ trong siêu thị_hd.zip",
+                    "Kỹ năng mua đồ trong siêu thị.png"
+                ]
+            },
+            "original_month": 12,
+            "visible_in_months": [
+                12
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng mua đồ trong siêu thị ( Tiết 1 )"
+        },
+        {
+            "id": "L87",
+            "index": 44,
+            "title": "Kỹ năng mua đồ trong siêu thị ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Kỹ năng mua đồ trong siêu thị.zip",
+                    "Kỹ năng mua đồ trong siêu thị tiết 2_hd.zip",
+                    "Kỹ năng mua đồ trong siêu thị.png"
+                ]
+            },
+            "original_month": 12,
+            "visible_in_months": [
+                12
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng mua đồ trong siêu thị ( Tiết 2 )"
+        },
+        {
+            "id": "L30",
+            "index": 45,
+            "title": "Cách sử dụng lò vi sóng",
+            "content": {
+                "files": [
+                    "Cách sử dụng lò vi sóng.zip",
+                    "Cách sử dụng lò vi sóng_hd.zip",
+                    "Cách sử dụng lò vi sóng.png"
+                ]
+            },
+            "original_month": 12,
+            "visible_in_months": [
+                12
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Cách sử dụng lò vi sóng."
+        },
+        {
+            "id": "L31",
+            "index": 46,
+            "title": "Kỹ năng xử trí khi bị nấc cụt",
+            "content": {
+                "files": [
+                    "Kỹ năng xử trí khi bị nấc cụt.zip",
+                    "Kỹ năng xử trí khi bị nấc cụt_hd.zip",
+                    "Kỹ năng xử trí khi bị nấc cụt.png"
+                ]
+            },
+            "original_month": 12,
+            "visible_in_months": [
+                12
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng xử trí khi bị nấc cụt."
+        },
+        {
+            "id": "L32",
+            "index": 47,
+            "title": "Chúng ta không giống nhau ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Chúng ta không giống nhau.zip",
+                    "Chúng ta không giống nhau_hd.zip",
+                    "Chúng ta không giống nhau.png"
+                ]
+            },
+            "original_month": 12,
+            "visible_in_months": [
+                12
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Chúng ta không giống nhau ( Tiết 1 )"
+        },
+        {
+            "id": "L88",
+            "index": 48,
+            "title": "Chúng ta không giống nhau ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Chúng ta không giống nhau.zip",
+                    "Chúng ta không giống nhau tiết 2_hd.zip",
+                    "Chúng ta không giống nhau.png"
+                ]
+            },
+            "original_month": 12,
+            "visible_in_months": [
+                12
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Chúng ta không giống nhau ( Tiết 2 )"
+        },
+        {
+            "id": "L33",
+            "index": 49,
+            "title": "Kiểm soát sự giận dữ ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Kiểm soát sự giận dữ.zip",
+                    "Kiểm soát sự giận dữ_hd.zip",
+                    "Kiểm soát sự giận dữ.png"
+                ]
+            },
+            "original_month": 1,
+            "visible_in_months": [
+                1
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Kiểm soát sự giận dữ ( Tiết 1 )"
+        },
+        {
+            "id": "L89",
+            "index": 50,
+            "title": "Kiểm soát sự giận dữ ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Kiểm soát sự giận dữ.zip",
+                    "Kiểm soát sự giận dữ tiết 2_hd.zip",
+                    "Kiểm soát sự giận dữ.png"
+                ]
+            },
+            "original_month": 1,
+            "visible_in_months": [
+                1
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Kiểm soát sự giận dữ ( Tiết 2 )"
+        },
+        {
+            "id": "L34",
+            "index": 51,
+            "title": "Đánh giá học kỳ 1",
+            "content": {
+                "files": [
+                    "Đánh giá học kỳ 1.zip",
+                    "Đánh giá học kỳ 1_hd.zip",
+                    "Đánh giá học kỳ 1.png"
+                ]
+            },
+            "original_month": 1,
+            "visible_in_months": [
+                1
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Đánh giá học kỳ 1."
+        },
+        {
+            "id": "L35",
+            "index": 52,
+            "title": "Làm sao để kiên nhẫn ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Làm sao để kiên nhẫn.zip",
+                    "Làm sao để kiên nhẫn_hd.zip",
+                    "Làm sao để kiên nhẫn.png"
+                ]
+            },
+            "original_month": 1,
+            "visible_in_months": [
+                1
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Làm sao để kiên nhẫn ( Tiết 1 )"
+        },
+        {
+            "id": "L90",
+            "index": 53,
+            "title": "Làm sao để kiên nhẫn ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Làm sao để kiên nhẫn.zip",
+                    "Làm sao để kiên nhẫn tiết 2_hd.zip",
+                    "Làm sao để kiên nhẫn.png"
+                ]
+            },
+            "original_month": 1,
+            "visible_in_months": [
+                1
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Làm sao để kiên nhẫn ( Tiết 2 )"
+        },
+        {
+            "id": "L36",
+            "index": 54,
+            "title": "Phòng tránh bị sét đánh",
+            "content": {
+                "files": [
+                    "Phòng tránh bị sét đánh.zip",
+                    "Phòng tránh bị sét đánh_hd.zip",
+                    "Phòng tránh bị sét đánh.png"
+                ]
+            },
+            "original_month": 1,
+            "visible_in_months": [
+                1
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh bị sét đánh."
+        },
+        {
+            "id": "L37",
+            "index": 55,
+            "title": "Kỹ năng tự nhận thức ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Kỹ năng tự nhận thức.zip",
+                    "Kỹ năng tự nhận thức_hd.zip",
+                    "Kỹ năng tự nhận thức.png"
+                ]
+            },
+            "original_month": 1,
+            "visible_in_months": [
+                1
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng tự nhận thức ( Tiết 1 )"
+        },
+        {
+            "id": "L91",
+            "index": 56,
+            "title": "Kỹ năng tự nhận thức ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Kỹ năng tự nhận thức.zip",
+                    "Kỹ năng tự nhận thức tiết 2_hd.zip",
+                    "Kỹ năng tự nhận thức.png"
+                ]
+            },
+            "original_month": 1,
+            "visible_in_months": [
+                1
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng tự nhận thức ( Tiết 2 )"
+        },
+        {
+            "id": "L38",
+            "index": 57,
+            "title": "Kỹ năng lập thời gian biểu",
+            "content": {
+                "files": [
+                    "Kỹ năng lập thời gian biểu.zip",
+                    "Kỹ năng lập thời gian biểu_hd.zip",
+                    "Kỹ năng lập thời gian biểu.png"
+                ]
+            },
+            "original_month": 1,
+            "visible_in_months": [
+                1
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng lập thời gian biểu."
+        },
+        {
+            "id": "L39",
+            "index": 58,
+            "title": "Giữ gìn vệ sinh cá nhân ( Tuần 1 )",
+            "content": {
+                "files": [
+                    "Giữ gìn vệ sinh cá nhân.zip",
+                    "Giữ gìn vệ sinh cá nhân_hd.zip",
+                    "Giữ gìn vệ sinh cá nhân.png"
+                ]
+            },
+            "original_month": 1,
+            "visible_in_months": [
+                1
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Giữ gìn vệ sinh cá nhân ( Tuần 1 )"
+        },
+        {
+            "id": "L92",
+            "index": 59,
+            "title": "Giữ gìn vệ sinh cá nhân ( Tuần 2 )",
+            "content": {
+                "files": [
+                    "Giữ gìn vệ sinh cá nhân.zip",
+                    "Giữ gìn vệ sinh cá nhân tiết 2_hd.zip",
+                    "Giữ gìn vệ sinh cá nhân.png"
+                ]
+            },
+            "original_month": 1,
+            "visible_in_months": [
+                1
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Giữ gìn vệ sinh cá nhân ( Tuần 2 )"
+        },
+        {
+            "id": "L40",
+            "index": 60,
+            "title": "Sử dụng thiết bị định vị",
+            "content": {
+                "files": [
+                    "Sử dụng thiết bị định vị.zip",
+                    "Sử dụng thiết bị định vị_hd.zip",
+                    "Sử dụng thiết bị định vị.png"
+                ]
+            },
+            "original_month": 1,
+            "visible_in_months": [
+                1
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Sử dụng thiết bị định vị."
+        },
+        {
+            "id": "L41",
+            "index": 61,
+            "title": "Tìm hiểu về ngày lễ Tết ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Tìm hiểu về ngày lễ Tết.zip",
+                    "Tìm hiểu về ngày lễ Tết_hd.zip",
+                    "Tìm hiểu về ngày lễ Tết.png"
+                ]
+            },
+            "original_month": 2,
+            "visible_in_months": [
+                2
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Tìm hiểu về ngày lễ Tết ( Tiết 1 )"
+        },
+        {
+            "id": "L93",
+            "index": 62,
+            "title": "Tìm hiểu về ngày lễ Tết ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Tìm hiểu về ngày lễ Tết.zip",
+                    "Tìm hiểu về ngày lễ Tết tiết 2_hd.zip",
+                    "Tìm hiểu về ngày lễ Tết.png"
+                ]
+            },
+            "original_month": 2,
+            "visible_in_months": [
+                2
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Tìm hiểu về ngày lễ Tết ( Tiết 2 )"
+        },
+        {
+            "id": "L42",
+            "index": 63,
+            "title": "Ghi nhớ số điện thoại khẩn cấp",
+            "content": {
+                "files": [
+                    "Ghi nhớ số điện thoại khẩn cấp.zip",
+                    "Ghi nhớ số điện thoại khẩn cấp_hd.zip",
+                    "Ghi nhớ số điện thoại khẩn cấp.png"
+                ]
+            },
+            "original_month": 2,
+            "visible_in_months": [
+                2
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Ghi nhớ số điện thoại khẩn cấp."
+        },
+        {
+            "id": "L43",
+            "index": 64,
+            "title": "Lựa chọn trò chơi ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Lựa chọn trò chơi.zip",
+                    "Lựa chọn trò chơi_hd.zip",
+                    "Lựa chọn trò chơi.png"
+                ]
+            },
+            "original_month": 2,
+            "visible_in_months": [
+                2
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Lựa chọn trò chơi ( Tiết 1 )"
+        },
+        {
+            "id": "L94",
+            "index": 65,
+            "title": "Lựa chọn trò chơi ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Lựa chọn trò chơi.zip",
+                    "Lựa chọn trò chơi tiết 2_hd.zip",
+                    "Lựa chọn trò chơi.png"
+                ]
+            },
+            "original_month": 2,
+            "visible_in_months": [
+                2
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Lựa chọn trò chơi ( Tiết 2 )"
+        },
+        {
+            "id": "L44",
+            "index": 66,
+            "title": "Xử trí khi gặp người lạ",
+            "content": {
+                "files": [
+                    "Xử trí khi gặp người lạ.zip",
+                    "Xử trí khi gặp người lạ_hd.zip",
+                    "Xử trí khi gặp người lạ.png"
+                ]
+            },
+            "original_month": 2,
+            "visible_in_months": [
+                2
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Xử trí khi gặp người lạ."
+        },
+        {
+            "id": "L45",
+            "index": 67,
+            "title": "Lịch sự nơi công cộng ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Lịch sự nơi công cộng.zip",
+                    "Lịch sự nơi công cộng_hd.zip",
+                    "Lịch sự nơi công cộng.png"
+                ]
+            },
+            "original_month": 2,
+            "visible_in_months": [
+                2
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Lịch sự nơi công cộng ( Tiết 1 )"
+        },
+        {
+            "id": "L95",
+            "index": 68,
+            "title": "Lịch sự nơi công cộng ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Lịch sự nơi công cộng.zip",
+                    "Lịch sự nơi công cộng tiết 2_hd.zip",
+                    "Lịch sự nơi công cộng.png"
+                ]
+            },
+            "original_month": 2,
+            "visible_in_months": [
+                2
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Lịch sự nơi công cộng ( Tiết 2 )"
+        },
+        {
+            "id": "L46",
+            "index": 69,
+            "title": "Quản lý thời gian sử dụng thiết bị điện tử (Tiết 1)",
+            "content": {
+                "files": [
+                    "Quản lý thời gian sử dụng thiết bị điện tử (Tiết 1).zip",
+                    "Quản lý thời gian sử dụng thiết bị điện tử (Tiết 1)_hd.zip",
+                    "Quản lý thời gian sử dụng thiết bị điện tử (Tiết 1).png"
+                ]
+            },
+            "original_month": 2,
+            "visible_in_months": [
+                2
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Quản lý thời gian sử dụng thiết bị điện tử (Tiết 1)."
+        },
+        {
+            "id": "L47",
+            "index": 70,
+            "title": "Quản lý thời gian sử dụng thiết bị điện tử (Tiết 2)",
+            "content": {
+                "files": [
+                    "Quản lý thời gian sử dụng thiết bị điện tử (Tiết 2).zip",
+                    "Quản lý thời gian sử dụng thiết bị điện tử (Tiết 2)_hd.zip",
+                    "Quản lý thời gian sử dụng thiết bị điện tử (Tiết 2).png"
+                ]
+            },
+            "original_month": 2,
+            "visible_in_months": [
+                2
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Quản lý thời gian sử dụng thiết bị điện tử (Tiết 2)."
+        },
+        {
+            "id": "L48",
+            "index": 71,
+            "title": "Ứng phó với sự cố thang máy ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Ứng phó với sự cố thang máy.zip",
+                    "AỨng phó với sự cố thang máy_hd.zip",
+                    "Ứng phó với sự cố thang máy.png"
+                ]
+            },
+            "original_month": 2,
+            "visible_in_months": [
+                2
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Ứng phó với sự cố thang máy ( Tiết 1 )"
+        },
+        {
+            "id": "L96",
+            "index": 72,
+            "title": "Ứng phó với sự cố thang máy ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Ứng phó với sự cố thang máy.zip",
+                    "Ứng phó với sự cố thang máy tiết 2_hd.zip",
+                    "Ứng phó với sự cố thang máy.png"
+                ]
+            },
+            "original_month": 2,
+            "visible_in_months": [
+                2
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Ứng phó với sự cố thang máy ( Tiết 2 )"
+        },
+        {
+            "id": "L49",
+            "index": 73,
+            "title": "Làm gì khi bị táo bón?",
+            "content": {
+                "files": [
+                    "Làm gì khi bị táo bón?.zip",
+                    "Làm gì khi bị táo bón?_hd.zip",
+                    "Làm gì khi bị táo bón?.png"
+                ]
+            },
+            "original_month": 3,
+            "visible_in_months": [
+                3
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Làm gì khi bị táo bón?."
+        },
+        {
+            "id": "L50",
+            "index": 74,
+            "title": "Giữ ấm cơ thể trong mùa lạnh ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Giữ ấm cơ thể trong mùa lạnh.zip",
+                    "Giữ ấm cơ thể trong mùa lạnh_hd.zip",
+                    "Giữ ấm cơ thể trong mùa lạnh.png"
+                ]
+            },
+            "original_month": 3,
+            "visible_in_months": [
+                3
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Giữ ấm cơ thể trong mùa lạnh ( Tiết 1 )"
+        },
+        {
+            "id": "L97",
+            "index": 75,
+            "title": "Giữ ấm cơ thể trong mùa lạnh ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Giữ ấm cơ thể trong mùa lạnh.zip",
+                    "Giữ ấm cơ thể trong mùa lạnh tiết 2_hd.zip",
+                    "Giữ ấm cơ thể trong mùa lạnh.png"
+                ]
+            },
+            "original_month": 3,
+            "visible_in_months": [
+                3
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Giữ ấm cơ thể trong mùa lạnh ( Tiết 2 )"
+        },
+        {
+            "id": "L51",
+            "index": 76,
+            "title": "Bảo quản đồ ăn đúng cách ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Bảo quản đồ ăn đúng cách.zip",
+                    "Bảo quản đồ ăn đúng cách_hd.zip",
+                    "Bảo quản đồ ăn đúng cách.png"
+                ]
+            },
+            "original_month": 3,
+            "visible_in_months": [
+                3
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Bảo quản đồ ăn đúng cách ( Tiết 1 )"
+        },
+        {
+            "id": "L98",
+            "index": 77,
+            "title": "Bảo quản đồ ăn đúng cách ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Bảo quản đồ ăn đúng cách.zip",
+                    "Bảo quản đồ ăn đúng cách tiết 2_hd.zip",
+                    "Bảo quản đồ ăn đúng cách.png"
+                ]
+            },
+            "original_month": 3,
+            "visible_in_months": [
+                3
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Bảo quản đồ ăn đúng cách ( Tiết 2 )"
+        },
+        {
+            "id": "L52",
+            "index": 78,
+            "title": "Tư thế ngồi học với máy tính",
+            "content": {
+                "files": [
+                    "Tư thế ngồi học với máy tính.zip",
+                    "Tư thế ngồi học với máy tính_hd.zip",
+                    "Tư thế ngồi học với máy tính.png"
+                ]
+            },
+            "original_month": 3,
+            "visible_in_months": [
+                3
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Tư thế ngồi học với máy tính."
+        },
+        {
+            "id": "L53",
+            "index": 79,
+            "title": "An toàn khi ở một mình",
+            "content": {
+                "files": [
+                    "An toàn khi ở một mình.zip",
+                    "An toàn khi ở một mình_hd.zip",
+                    "An toàn khi ở một mình.png"
+                ]
+            },
+            "original_month": 3,
+            "visible_in_months": [
+                3
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "An toàn khi ở một mình."
+        },
+        {
+            "id": "L54",
+            "index": 80,
+            "title": "Giữ gìn nhà cửa sạch sẽ, gọn gàng ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Giữ gìn nhà cửa sạch sẽ, gọn gàng.zip",
+                    "Giữ gìn nhà cửa sạch sẽ, gọn gàng_hd.zip",
+                    "Giữ gìn nhà cửa sạch sẽ, gọn gàng.png"
+                ]
+            },
+            "original_month": 3,
+            "visible_in_months": [
+                3
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Giữ gìn nhà cửa sạch sẽ, gọn gàng ( Tiết 1 )"
+        },
+        {
+            "id": "L99",
+            "index": 81,
+            "title": "Giữ gìn nhà cửa sạch sẽ, gọn gàng ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Giữ gìn nhà cửa sạch sẽ gọn gàng.zip",
+                    "Giữ gìn nhà cửa sạch sẽ gọn gàng tiết 2_hd.zip",
+                    "Giữ gìn nhà cửa sạch sẽ gọn gàng.png"
+                ]
+            },
+            "original_month": 3,
+            "visible_in_months": [
+                3
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Giữ gìn nhà cửa sạch sẽ, gọn gàng ( Tiết 2 )"
+        },
+        {
+            "id": "L55",
+            "index": 82,
+            "title": "An toàn khi đi tàu điện ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "An toàn khi đi tàu điện.zip",
+                    "An toàn khi đi tàu điện_hd.zip",
+                    "An toàn khi đi tàu điện.png"
+                ]
+            },
+            "original_month": 3,
+            "visible_in_months": [
+                3
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "An toàn khi đi tàu điện ( Tiết 1 )"
+        },
+        {
+            "id": "L100",
+            "index": 83,
+            "title": "An toàn khi đi tàu điện ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "An toàn khi đi tàu điện.zip",
+                    "An toàn khi đi tàu điện tiết 2_hd.zip",
+                    "An toàn khi đi tàu điện.png"
+                ]
+            },
+            "original_month": 3,
+            "visible_in_months": [
+                3
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "An toàn khi đi tàu điện ( Tiết 2 )"
+        },
+        {
+            "id": "L56",
+            "index": 84,
+            "title": "Chi tiêu thật trên không gian ảo ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Chi tiêu thật trên không gian ảo.zip",
+                    "Chi tiêu thật trên không gian ảo_hd.zip",
+                    "Chi tiêu thật trên không gian ảo.png"
+                ]
+            },
+            "original_month": 3,
+            "visible_in_months": [
+                3
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Chi tiêu thật trên không gian ảo ( Tiết 1 )"
+        },
+        {
+            "id": "L101",
+            "index": 85,
+            "title": "Chi tiêu thật trên không gian ảo ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Chi tiêu thật trên không gian ảo.zip",
+                    "Chi tiêu thật trên không gian ảo tiết 2_hd.zip",
+                    "Chi tiêu thật trên không gian ảo.png"
+                ]
+            },
+            "original_month": 4,
+            "visible_in_months": [
+                4
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Chi tiêu thật trên không gian ảo ( Tiết 2 )"
+        },
+        {
+            "id": "L57",
+            "index": 86,
+            "title": "Đánh chữ trên thiết bị điện tử (Tiết 1)",
+            "content": {
+                "files": [
+                    "Đánh chữ trên thiết bị điện tử (Tiết 1).zip",
+                    "Đánh chữ trên thiết bị điện tử (Tiết 1)_hd.zip",
+                    "Đánh chữ trên thiết bị điện tử (Tiết 1).png"
+                ]
+            },
+            "original_month": 4,
+            "visible_in_months": [
+                4
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Đánh chữ trên thiết bị điện tử (Tiết 1)."
+        },
+        {
+            "id": "L58",
+            "index": 87,
+            "title": "Đánh chữ trên thiết bị điện tử (Tiết 2)",
+            "content": {
+                "files": [
+                    "Đánh chữ trên thiết bị điện tử (Tiết 2).zip",
+                    "Đánh chữ trên thiết bị điện tử (Tiết 2)_hd.zip",
+                    "Đánh chữ trên thiết bị điện tử (Tiết 2).png"
+                ]
+            },
+            "original_month": 4,
+            "visible_in_months": [
+                4
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Đánh chữ trên thiết bị điện tử (Tiết 2)."
+        },
+        {
+            "id": "L59",
+            "index": 88,
+            "title": "Kỹ năng lựa chọn thông tin ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Kỹ năng lựa chọn thông tin.zip",
+                    "Kỹ năng lựa chọn thông tin_hd.zip",
+                    "Kỹ năng lựa chọn thông tin.png"
+                ]
+            },
+            "original_month": 4,
+            "visible_in_months": [
+                4
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng lựa chọn thông tin ( Tiết 1 )"
+        },
+        {
+            "id": "L102",
+            "index": 89,
+            "title": "Kỹ năng lựa chọn thông tin ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Kỹ năng lựa chọn thông tin.zip",
+                    "Kỹ năng lựa chọn thông tin tiết 2_hd.zip",
+                    "Kỹ năng lựa chọn thông tin.png"
+                ]
+            },
+            "original_month": 4,
+            "visible_in_months": [
+                4
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng lựa chọn thông tin ( Tiết 2 )"
+        },
+        {
+            "id": "L60",
+            "index": 90,
+            "title": "Phòng tránh bệnh truyền nhiễm qua đường hô hấp",
+            "content": {
+                "files": [
+                    "Phòng tránh bệnh truyền nhiễm qua đường hô hấp.zip",
+                    "Phòng tránh bệnh truyền nhiễm qua đường hô hấp_hd.zip",
+                    "Phòng tránh bệnh truyền nhiễm qua đường hô hấp.png"
+                ]
+            },
+            "original_month": 4,
+            "visible_in_months": [
+                4
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh bệnh truyền nhiễm qua đường hô hấp."
+        },
+        {
+            "id": "L61",
+            "index": 91,
+            "title": "Kỹ năng làm việc nhà ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Kỹ năng làm việc nhà.zip",
+                    "Kỹ năng làm việc nhà_hd.zip",
+                    "Kỹ năng làm việc nhà.png"
+                ]
+            },
+            "original_month": 4,
+            "visible_in_months": [
+                4
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng làm việc nhà ( Tiết 1 )"
+        },
+        {
+            "id": "L103",
+            "index": 92,
+            "title": "Kỹ năng làm việc nhà ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Kỹ năng làm việc nhà.zip",
+                    "Kỹ năng làm việc nhà tiết 2_hd.zip",
+                    "Kỹ năng làm việc nhà.png"
+                ]
+            },
+            "original_month": 4,
+            "visible_in_months": [
+                4
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng làm việc nhà ( Tiết 2 )"
+        },
+        {
+            "id": "L62",
+            "index": 93,
+            "title": "Một ngày của mẹ",
+            "content": {
+                "files": [
+                    "Một ngày của mẹ.zip",
+                    "Một ngày của mẹ_hd.zip",
+                    "Một ngày của mẹ.png"
+                ]
+            },
+            "original_month": 4,
+            "visible_in_months": [
+                4
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Một ngày của mẹ."
+        },
+        {
+            "id": "L63",
+            "index": 94,
+            "title": "Phương pháp ghi nhớ hiệu quả ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Phương pháp ghi nhớ hiệu quả.zip",
+                    "Phương pháp ghi nhớ hiệu quả_hd.zip",
+                    "Phương pháp ghi nhớ hiệu quả.png"
+                ]
+            },
+            "original_month": 4,
+            "visible_in_months": [
+                4
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Phương pháp ghi nhớ hiệu quả ( Tiết 1 )"
+        },
+        {
+            "id": "L104",
+            "index": 95,
+            "title": "Phương pháp ghi nhớ hiệu quả ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Phương pháp ghi nhớ hiệu quả.zip",
+                    "Phương pháp ghi nhớ hiệu quả tiết 2_hd.zip",
+                    "Phương pháp ghi nhớ hiệu quả.png"
+                ]
+            },
+            "original_month": 4,
+            "visible_in_months": [
+                4
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Phương pháp ghi nhớ hiệu quả ( Tiết 2 )"
+        },
+        {
+            "id": "L64",
+            "index": 96,
+            "title": "Ứng xử với em nhỏ",
+            "content": {
+                "files": [
+                    "Ứng xử với em nhỏ.zip",
+                    "Ứng xử với em nhỏ_hd.zip",
+                    "Ứng xử với em nhỏ.png"
+                ]
+            },
+            "original_month": 4,
+            "visible_in_months": [
+                4
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Ứng xử với em nhỏ."
+        },
+        {
+            "id": "L65",
+            "index": 97,
+            "title": "Phòng tránh và ứng phó khi gặp người bị điện giật ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Phòng tránh và ứng phó khi gặp người bị điện giật.zip",
+                    "Phòng tránh và ứng phó khi gặp người bị điện giật_hd.zip",
+                    "Phòng tránh và ứng phó khi gặp người bị điện giật.png"
+                ]
+            },
+            "original_month": 5,
+            "visible_in_months": [
+                5
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh và ứng phó khi gặp người bị điện giật ( Tiết 1 )"
+        },
+        {
+            "id": "L105",
+            "index": 98,
+            "title": "Phòng tránh và ứng phó khi gặp người bị điện giật ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Phòng tránh và ứng phó khi gặp người bị điện giật .zip",
+                    "Phòng tránh và ứng phó khi gặp người bị điện giật tiết 2_hd.zip",
+                    "Phòng tránh và ứng phó khi gặp người bị điện giật.png"
+                ]
+            },
+            "original_month": 5,
+            "visible_in_months": [
+                5
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Phòng tránh và ứng phó khi gặp người bị điện giật ( Tiết 2 )"
+        },
+        {
+            "id": "L66",
+            "index": 99,
+            "title": "Bảo vệ thiết bị điện tử",
+            "content": {
+                "files": [
+                    "Bảo vệ thiết bị điện tử.zip",
+                    "Bảo vệ thiết bị điện tử_hd.zip",
+                    "Bảo vệ thiết bị điện tử.png"
+                ]
+            },
+            "original_month": 5,
+            "visible_in_months": [
+                5
+            ],
+            "week": 1,
+            "lectureVersion": "1.0",
+            "description": "Bảo vệ thiết bị điện tử."
+        },
+        {
+            "id": "L67",
+            "index": 100,
+            "title": "Internet có từ đâu? ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Internet có từ đâu?.zip",
+                    "Internet có từ đâu?_hd.zip",
+                    "Internet có từ đâu?.png"
+                ]
+            },
+            "original_month": 5,
+            "visible_in_months": [
+                5
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Internet có từ đâu? ( Tiết 1 )"
+        },
+        {
+            "id": "L106",
+            "index": 101,
+            "title": "Internet có từ đâu? ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Internet có từ đâu?.zip",
+                    "Internet có từ đâu? tiết 2_hd.zip",
+                    "Internet có từ đâu?.png"
+                ]
+            },
+            "original_month": 5,
+            "visible_in_months": [
+                5
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Internet có từ đâu? ( Tiết 2 )"
+        },
+        {
+            "id": "L68",
+            "index": 102,
+            "title": "Đánh giá học kỳ 2",
+            "content": {
+                "files": [
+                    "Đánh giá học kỳ 2.zip",
+                    "Đánh giá học kỳ 2_hd.zip",
+                    "Đánh giá học kỳ 2.png"
+                ]
+            },
+            "original_month": 5,
+            "visible_in_months": [
+                5
+            ],
+            "week": 2,
+            "lectureVersion": "1.0",
+            "description": "Đánh giá học kỳ 2."
+        },
+        {
+            "id": "L69",
+            "index": 103,
+            "title": "Lựa chọn đồ ăn vặt ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Lựa chọn đồ ăn vặt.zip",
+                    "Lựa chọn đồ ăn vặt_hd.zip",
+                    "Lựa chọn đồ ăn vặt.png"
+                ]
+            },
+            "original_month": 5,
+            "visible_in_months": [
+                5
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Lựa chọn đồ ăn vặt ( Tiết 1 )"
+        },
+        {
+            "id": "L107",
+            "index": 104,
+            "title": "Lựa chọn đồ ăn vặt ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Lựa chọn đồ ăn vặt.zip",
+                    "Lựa chọn đồ ăn vặt tiết 2_hd.zip",
+                    "Lựa chọn đồ ăn vặt.png"
+                ]
+            },
+            "original_month": 5,
+            "visible_in_months": [
+                5
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Lựa chọn đồ ăn vặt ( Tiết 2 )"
+        },
+        {
+            "id": "L70",
+            "index": 105,
+            "title": "Tiền một số nước trên thế giới",
+            "content": {
+                "files": [
+                    "Tiền một số nước trên thế giới.zip",
+                    "Tiền một số nước trên thế giới_hd.zip",
+                    "Tiền một số nước trên thế giới.png"
+                ]
+            },
+            "original_month": 5,
+            "visible_in_months": [
+                5
+            ],
+            "week": 3,
+            "lectureVersion": "1.0",
+            "description": "Tiền một số nước trên thế giới."
+        },
+        {
+            "id": "L71",
+            "index": 106,
+            "title": "Hòa bình có từ đâu? ( Tiết 1 )",
+            "content": {
+                "files": [
+                    "Hòa bình có từ đâu?.zip",
+                    "Hòa bình có từ đâu?_hd.zip",
+                    "Hòa bình có từ đâu?.png"
+                ]
+            },
+            "original_month": 5,
+            "visible_in_months": [
+                5
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Hòa bình có từ đâu? ( Tiết 1 )"
+        },
+        {
+            "id": "L108",
+            "index": 107,
+            "title": "Hòa bình có từ đâu? ( Tiết 2 )",
+            "content": {
+                "files": [
+                    "Hòa bình có từ đâu?.zip",
+                    "Hòa bình có từ đâu? tiết 2_hd.zip",
+                    "Hòa bình có từ đâu?.png"
+                ]
+            },
+            "original_month": 5,
+            "visible_in_months": [
+                5
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Hòa bình có từ đâu? ( Tiết 2 )"
+        },
+        {
+            "id": "L72",
+            "index": 108,
+            "title": "Kỹ năng sử dụng điều hòa an toàn trong mùa hè",
+            "content": {
+                "files": [
+                    "Kỹ năng sử dụng điều hòa an toàn trong mùa hè.zip",
+                    "Kỹ năng sử dụng điều hòa an toàn trong mùa hè_hd.zip",
+                    "Kỹ năng sử dụng điều hòa an toàn trong mùa hè.png"
+                ]
+            },
+            "original_month": 5,
+            "visible_in_months": [
+                5
+            ],
+            "week": 4,
+            "lectureVersion": "1.0",
+            "description": "Kỹ năng sử dụng điều hòa an toàn trong mùa hè."
+        }
+    ]
+}
