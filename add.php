@@ -89,7 +89,6 @@ function validateLectureData($data, $lectures) {
     if ($data['index'] < 1) {
         $errors[] = "Index phải lớn hơn 0!";
     }
-    // Bỏ kiểm tra index trùng vì giờ sẽ tự động đẩy xuống
     
     return $errors;
 }
@@ -176,7 +175,16 @@ function buildRedirectUrl($khoi, $msg = '') {
     return $baseUrl;
 }
 
-// ===== TỰ ĐỘNG TẠO GIÁ TRỊ MẶC ĐỊNH =====
+// ===== ✅ HÀM MỚI: TỰ ĐỘNG CẬP NHẬT DATEVERSION =====
+function autoUpdateDateVersion(&$lecture) {
+    if (!isset($lecture['content'])) {
+        $lecture['content'] = [];
+    }
+    date_default_timezone_set('Asia/Ho_Chi_Minh');
+    $lecture['content']['dateVersion'] = date('Y-m-d H:i:s');
+}
+
+// ===== Tự động tạo giá trị mặc định =====
 $nextIndex = getNextIndex($lectures);
 $nextId = getNextId($lectures);
 
@@ -244,6 +252,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             ];
         }
         
+        // ✅ TỰ ĐỘNG CẬP NHẬT DATEVERSION KHI THÊM MỚI
+        autoUpdateDateVersion($newLecture);
+        
         $lectures[] = $newLecture;
         
         usort($lectures, function($a, $b) {
@@ -301,6 +312,25 @@ foreach ($lectures as $lecture) {
             margin-bottom: 20px;
         }
         .back-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+        
+        /* ✅ Auto dateVersion Indicator */
+        .auto-dateversion-badge {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 184, 148, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(0, 184, 148, 0); }
+        }
+        
         .form-container {
             background: white;
             border-radius: 20px;
@@ -598,6 +628,10 @@ foreach ($lectures as $lecture) {
                 <i class="fas fa-plus-circle"></i> 
                 Thêm bài giảng mới
             </h1>
+            <div class="auto-dateversion-badge">
+                <i class="fas fa-calendar-check"></i>
+                <span>✨ Tự động tạo dateVersion khi thêm mới</span>
+            </div>
         </div>
 
         <div class="form-container">
@@ -676,8 +710,8 @@ foreach ($lectures as $lecture) {
             <div class="feature-highlight">
                 <i class="fas fa-lightbulb"></i>
                 <div>
-                    <h5>Tự động thông minh</h5>
-                    <p>Hệ thống tự động lấy tháng và tuần từ bộ lọc hiện tại. Bạn có thể chọn bất kỳ index nào - các bài giảng có index lớn hơn hoặc bằng sẽ tự động được đẩy xuống.</p>
+                    <h5>Tự động thông minh + Auto dateVersion</h5>
+                    <p>Hệ thống tự động lấy tháng và tuần từ bộ lọc hiện tại. Bạn có thể chọn bất kỳ index nào - các bài giảng có index lớn hơn hoặc bằng sẽ tự động được đẩy xuống. <strong>✨ dateVersion sẽ tự động được tạo!</strong></p>
                 </div>
             </div>
 
@@ -1210,11 +1244,12 @@ foreach ($lectures as $lecture) {
         updateFilePreview();
         updateSuggestedId();
 
-        console.log('✅ Add lecture system loaded successfully');
+        console.log('✅ Add lecture system with AUTO dateVersion loaded successfully');
         console.log('📊 Initial Month:', <?=$initialMonth?>);
         console.log('📅 Initial Week:', <?=$initialWeek?>);
         console.log('🔢 Next Index:', <?=$nextIndex?>);
         console.log('🏷️ Next ID:', '<?=$nextId?>');
+        console.log('✨ dateVersion will be automatically created on save!');
         <?php if ($filterMonth > 0 || $filterWeek > 0): ?>
         console.log('🎯 Using filter values: Month=<?=$filterMonth?>, Week=<?=$filterWeek?>');
         <?php endif; ?>

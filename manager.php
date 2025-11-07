@@ -1,4 +1,5 @@
 <?php
+
 $khoi = isset($_GET['khoi']) ? intval($_GET['khoi']) : 1;
 $msg = $_GET['msg'] ?? '';
 
@@ -51,18 +52,77 @@ if (isset($_GET['export'])) {
         $filename = $defaultFilename;
     }
     
+    // Check export mode
+    $exportMode = $_GET['export_mode'] ?? 'full';
+    $exportFields = isset($_GET['fields']) ? explode(',', $_GET['fields']) : [];
+    
+    $exportStructure = $lectures;
+    
+    // If custom mode, filter fields
+    if ($exportMode === 'custom' && !empty($exportFields)) {
+        $exportStructure = array_map(function($lecture) use ($exportFields) {
+            $filtered = ['id' => $lecture['id']]; // id is always required
+            
+            // Check if 'content' (full) is selected
+            $hasFullContent = in_array('content', $exportFields);
+            
+            foreach ($exportFields as $field) {
+                $field = trim($field);
+                if ($field === 'id') continue; // Already added
+                
+                // Handle nested fields like content.files, content.dateVersion
+                if (strpos($field, 'content.') === 0) {
+                    if (!$hasFullContent) { // Only process if full content is NOT selected
+                        $childField = substr($field, 8); // Remove 'content.'
+                        
+                        if (!isset($filtered['content'])) {
+                            $filtered['content'] = [];
+                        }
+                        
+                        if (isset($lecture['content'][$childField])) {
+                            $filtered['content'][$childField] = $lecture['content'][$childField];
+                        }
+                    }
+                } else if ($field === 'content') {
+                    // Full content object
+                    if (isset($lecture['content'])) {
+                        $filtered['content'] = $lecture['content'];
+                    }
+                } else {
+                    // Regular top-level fields
+                    if (isset($lecture[$field])) {
+                        $filtered[$field] = $lecture[$field];
+                    }
+                }
+            }
+            
+            return $filtered;
+        }, $exportStructure);
+    }
+    
+    $exportData = [
+        'khoi' => $khoi,
+        'structure' => $exportStructure
+    ];
+    
     header('Content-Type: application/json; charset=UTF-8');
     header('Content-Disposition: attachment; filename="' . $filename . '.json"');
     header('Cache-Control: no-cache, must-revalidate');
     header('Pragma: no-cache');
     
-    $exportData = [
-        'khoi' => $khoi,
-        'structure' => $lectures
-    ];
-    
     echo json_encode($exportData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
+}
+
+// ===== HELPER FUNCTION: Tự động cập nhật dateVersion =====
+function autoUpdateDateVersion(&$lecture) {
+    if (!isset($lecture['content'])) {
+        $lecture['content'] = [];
+    }
+    // thời gian
+    // $lecture['content']['dateVersion'] = date('Y-m-d');
+    date_default_timezone_set('Asia/Ho_Chi_Minh');
+    $lecture['content']['dateVersion'] = date('Y-m-d H:i:s');
 }
 
 if (isset($_POST['delete_lecture']) && isset($_POST['delete_id'])) {
@@ -112,7 +172,7 @@ if (isset($_POST['delete_lecture']) && isset($_POST['delete_id'])) {
     }
 }
 
-// Xử lý cập nhật tháng nhanh
+// Xử lý cập nhật tháng nhanh - TỰ ĐỘNG CÂP NHẬT DATEVERSION
 if (isset($_POST['update_month'])) {
     $lectureId = $_POST['lecture_id'];
     $newMonth = intval($_POST['new_month']);
@@ -121,6 +181,7 @@ if (isset($_POST['update_month'])) {
         foreach ($lectures as &$lecture) {
             if ($lecture['id'] == $lectureId) {
                 $lecture['original_month'] = $newMonth;
+                autoUpdateDateVersion($lecture); // ✅ Tự động cập nhật dateVersion
                 break;
             }
         }
@@ -133,7 +194,7 @@ if (isset($_POST['update_month'])) {
     }
 }
 
-// Xử lý cập nhật tuần nhanh
+// Xử lý cập nhật tuần nhanh - TỰ ĐỘNG CẬP NHẬT DATEVERSION
 if (isset($_POST['update_week'])) {
     $lectureId = $_POST['lecture_id'];
     $newWeek = intval($_POST['new_week']);
@@ -142,6 +203,7 @@ if (isset($_POST['update_week'])) {
         foreach ($lectures as &$lecture) {
             if ($lecture['id'] == $lectureId) {
                 $lecture['week'] = $newWeek;
+                autoUpdateDateVersion($lecture); // ✅ Tự động cập nhật dateVersion
                 break;
             }
         }
@@ -154,7 +216,7 @@ if (isset($_POST['update_week'])) {
     }
 }
 
-// Xử lý cập nhật tháng và tuần cùng lúc
+// Xử lý cập nhật tháng và tuần cùng lúc - TỰ ĐỘNG CẬP NHẬT DATEVERSION
 if (isset($_POST['update_month_week'])) {
     $lectureId = $_POST['lecture_id'];
     $newMonth = intval($_POST['new_month']);
@@ -165,6 +227,7 @@ if (isset($_POST['update_month_week'])) {
             if ($lecture['id'] == $lectureId) {
                 $lecture['original_month'] = $newMonth;
                 $lecture['week'] = $newWeek;
+                autoUpdateDateVersion($lecture); // ✅ Tự động cập nhật dateVersion
                 break;
             }
         }
@@ -177,7 +240,7 @@ if (isset($_POST['update_month_week'])) {
     }
 }
 
-// Xử lý cập nhật index nhanh
+// Xử lý cập nhật index nhanh - TỰ ĐỘNG CẬP NHẬT DATEVERSION
 if (isset($_POST['update_index'])) {
     $lectureId = $_POST['lecture_id'];
     $newIndex = intval($_POST['new_index']);
@@ -214,6 +277,7 @@ if (isset($_POST['update_index'])) {
             unset($lecture);
             
             $targetLecture['index'] = $newIndex;
+            autoUpdateDateVersion($targetLecture); // ✅ Tự động cập nhật dateVersion
             usort($lectures, function($a, $b) { return $a['index'] <=> $b['index']; });
             
             $saveData = ['khoi' => $originalData['khoi'], 'structure' => $lectures];
@@ -224,7 +288,7 @@ if (isset($_POST['update_index'])) {
     }
 }
 
-// Xử lý cập nhật tên nhanh
+// Xử lý cập nhật tên nhanh - TỰ ĐỘNG CẬP NHẬT DATEVERSION
 if (isset($_POST['update_title'])) {
     $lectureId = $_POST['lecture_id'];
     $newTitle = trim($_POST['new_title']);
@@ -233,6 +297,7 @@ if (isset($_POST['update_title'])) {
         foreach ($lectures as &$lecture) {
             if ($lecture['id'] == $lectureId) {
                 $lecture['title'] = $newTitle;
+                autoUpdateDateVersion($lecture); // ✅ Tự động cập nhật dateVersion
                 break;
             }
         }
@@ -245,7 +310,7 @@ if (isset($_POST['update_title'])) {
     }
 }
 
-// Xử lý cập nhật mô tả nhanh
+// Xử lý cập nhật mô tả nhanh - TỰ ĐỘNG CẬP NHẬT DATEVERSION
 if (isset($_POST['update_description'])) {
     $lectureId = $_POST['lecture_id'];
     $newDescription = trim($_POST['new_description']);
@@ -253,6 +318,7 @@ if (isset($_POST['update_description'])) {
     foreach ($lectures as &$lecture) {
         if ($lecture['id'] == $lectureId) {
             $lecture['description'] = $newDescription;
+            autoUpdateDateVersion($lecture); // ✅ Tự động cập nhật dateVersion
             break;
         }
     }
@@ -264,7 +330,7 @@ if (isset($_POST['update_description'])) {
     exit;
 }
 
-// Xử lý cập nhật tên và mô tả cùng lúc
+// Xử lý cập nhật tên và mô tả cùng lúc - TỰ ĐỘNG CẬP NHẬT DATEVERSION
 if (isset($_POST['update_title_description'])) {
     $lectureId = $_POST['lecture_id'];
     $newTitle = trim($_POST['new_title']);
@@ -275,6 +341,7 @@ if (isset($_POST['update_title_description'])) {
             if ($lecture['id'] == $lectureId) {
                 $lecture['title'] = $newTitle;
                 $lecture['description'] = $newDescription;
+                autoUpdateDateVersion($lecture); // ✅ Tự động cập nhật dateVersion
                 break;
             }
         }
@@ -287,7 +354,7 @@ if (isset($_POST['update_title_description'])) {
     }
 }
 
-// Xử lý cập nhật visible_in_months nhanh
+// Xử lý cập nhật visible_in_months nhanh - TỰ ĐỘNG CẬP NHẬT DATEVERSION
 if (isset($_POST['update_visible_months'])) {
     $lectureId = $_POST['lecture_id'];
     $visibleMonths = isset($_POST['visible_months']) ? array_map('intval', $_POST['visible_months']) : [];
@@ -302,6 +369,7 @@ if (isset($_POST['update_visible_months'])) {
             } else {
                 unset($lecture['visible_in_months']);
             }
+            autoUpdateDateVersion($lecture); // ✅ Tự động cập nhật dateVersion
             break;
         }
     }
@@ -313,7 +381,7 @@ if (isset($_POST['update_visible_months'])) {
     exit;
 }
 
-// CHỨC NĂNG MỚI: Cập nhật visible_in_months hàng loạt
+// CHỨC NĂNG MỚI: Cập nhật visible_in_months hàng loạt - TỰ ĐỘNG CẬP NHẬT DATEVERSION
 if (isset($_POST['bulk_update_visible_months'])) {
     $visibleMonthsInput = trim($_POST['bulk_visible_months']);
     
@@ -327,6 +395,7 @@ if (isset($_POST['bulk_update_visible_months'])) {
             
             foreach ($lectures as &$lecture) {
                 $lecture['visible_in_months'] = $visibleMonths;
+                autoUpdateDateVersion($lecture); // ✅ Tự động cập nhật dateVersion cho TẤT CẢ
             }
             unset($lecture);
             
@@ -341,10 +410,11 @@ if (isset($_POST['bulk_update_visible_months'])) {
     exit;
 }
 
-// CHỨC NĂNG MỚI: Reset visible_in_months
+// CHỨC NĂNG MỚI: Reset visible_in_months - TỰ ĐỘNG CẬP NHẬT DATEVERSION
 if (isset($_POST['reset_visible_months'])) {
     foreach ($lectures as &$lecture) {
         unset($lecture['visible_in_months']);
+        autoUpdateDateVersion($lecture); // ✅ Tự động cập nhật dateVersion cho TẤT CẢ
     }
     unset($lecture);
     
@@ -497,6 +567,25 @@ $filteredCount = count($filteredLectures);
         }
         .back-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
         .header h1 { font-size: 2.2rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        
+        /* Auto dateVersion Indicator */
+        .auto-dateversion-badge {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 184, 148, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(0, 184, 148, 0); }
+        }
+        
         .controls {
             background: rgba(255,255,255,0.15);
             backdrop-filter: blur(20px);
@@ -830,6 +919,16 @@ $filteredCount = count($filteredLectures);
             color: #f39c12;
             font-size: 1.1rem;
         }
+        
+        /* Export Modal Styles */
+        .export-field-label {
+            transition: all 0.3s ease;
+        }
+        .export-field-label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
         @media (max-width: 768px) {
             .container { padding: 15px; }
             .control-grid { grid-template-columns: 1fr; }
@@ -848,28 +947,132 @@ $filteredCount = count($filteredLectures);
                 <i class="fas fa-arrow-left"></i> Quay lại chọn khối
             </a>
             <h1><i class="fas fa-graduation-cap"></i> Quản lý Bài giảng Khối <?=$khoi?></h1>
+            <div class="auto-dateversion-badge">
+                <i class="fas fa-calendar-check"></i>
+                <span>WEB SỬ DỤNG TỐT NHẤT Ở CHẾ ĐỘ MÁY TÍNH</span>
+            </div>
         </div>
 
-        <div id="exportModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; backdrop-filter: blur(5px);">
-            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 20px; padding: 32px; max-width: 600px; width: 90%; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+        <div id="exportModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; backdrop-filter: blur(5px); overflow-y: auto;">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 20px; padding: 32px; max-width: 700px; width: 90%; box-shadow: 0 20px 40px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;">
                 <div style="text-align: center; margin-bottom: 24px;">
                     <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #00b894, #00cec9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
                         <i class="fas fa-download" style="color: white; font-size: 1.8rem;"></i>
                     </div>
                     <h2 style="color: #2d3436; font-size: 1.4rem; margin-bottom: 8px;">Xuất file JSON</h2>
-                    <p style="color: #636e72; font-size: 0.95rem;">Chọn tên file tùy chỉnh (chỉ chữ cái, số, _, -) hoặc sử dụng mặc định</p>
+                    <p style="color: #636e72; font-size: 0.95rem;">Chọn chế độ xuất và tên file</p>
                 </div>
+                
+                <!-- Export Mode Selection -->
+                <div style="margin-bottom: 25px;">
+                    <label style="font-weight: 600; color: #2d3436; margin-bottom: 12px; display: block;">
+                        <i class="fas fa-cog"></i> Chế độ xuất:
+                    </label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 15px; background: linear-gradient(135deg, #00b894, #00cec9); color: white; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; border: 3px solid #00b894;" id="exportModeFullLabel">
+                            <input type="radio" name="exportMode" value="full" checked style="width: 18px; height: 18px; cursor: pointer;">
+                            <div>
+                                <div style="font-weight: 600; font-size: 1rem;">Toàn bộ</div>
+                                <div style="font-size: 0.8rem; opacity: 0.9;">Xuất tất cả dữ liệu</div>
+                            </div>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; padding: 15px; background: #f8f9fa; color: #2d3436; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; border: 3px solid #e9ecef;" id="exportModeCustomLabel">
+                            <input type="radio" name="exportMode" value="custom" style="width: 18px; height: 18px; cursor: pointer;">
+                            <div>
+                                <div style="font-weight: 600; font-size: 1rem;">Tùy chỉnh</div>
+                                <div style="font-size: 0.8rem; opacity: 0.7;">Chọn trường xuất</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Custom Fields Selection -->
+                <div id="customFieldsSection" style="display: none; margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 12px; border: 2px solid #e9ecef;">
+                    <label style="font-weight: 600; color: #2d3436; margin-bottom: 15px; display: block;">
+                        <i class="fas fa-list-check"></i> Chọn các trường muốn xuất:
+                    </label>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px;">
+                        <label class="export-field-label" style="display: flex; align-items: center; gap: 8px; padding: 10px; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #e9ecef;">
+                            <input type="checkbox" class="export-field" value="id" checked disabled style="width: 16px; height: 16px;">
+                            <span style="font-size: 0.9rem; color: #2d3436;"><strong>id</strong> (bắt buộc)</span>
+                        </label>
+                        <label class="export-field-label" style="display: flex; align-items: center; gap: 8px; padding: 10px; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #00b894; background: linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1));">
+                            <input type="checkbox" class="export-field" value="index" checked style="width: 16px; height: 16px;">
+                            <span style="font-size: 0.9rem;">index</span>
+                        </label>
+                        <label class="export-field-label" style="display: flex; align-items: center; gap: 8px; padding: 10px; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #00b894; background: linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1));">
+                            <input type="checkbox" class="export-field" value="title" checked style="width: 16px; height: 16px;">
+                            <span style="font-size: 0.9rem;">title</span>
+                        </label>
+                        <label class="export-field-label" style="display: flex; align-items: center; gap: 8px; padding: 10px; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #00b894; background: linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1));">
+                            <input type="checkbox" class="export-field" value="content" checked style="width: 16px; height: 16px;">
+                            <span style="font-size: 0.9rem;">content</span>
+                        </label>
+                        <label class="export-field-label" style="display: flex; align-items: center; gap: 8px; padding: 10px; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #00b894; background: linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1));">
+                            <input type="checkbox" class="export-field" value="content.files" checked style="width: 16px; height: 16px;">
+                            <span style="font-size: 0.9rem;">content.files</span>
+                        </label>
+                        <label class="export-field-label" style="display: flex; align-items: center; gap: 8px; padding: 10px; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #00b894; background: linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1));">
+                            <input type="checkbox" class="export-field" value="content.dateVersion" checked style="width: 16px; height: 16px;">
+                            <span style="font-size: 0.9rem;">content.dateVersion</span>
+                        </label>
+                        <label class="export-field-label" style="display: flex; align-items: center; gap: 8px; padding: 10px; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #00b894; background: linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1));">
+                            <input type="checkbox" class="export-field" value="original_month" checked style="width: 16px; height: 16px;">
+                            <span style="font-size: 0.9rem;">original_month</span>
+                        </label>
+                        <label class="export-field-label" style="display: flex; align-items: center; gap: 8px; padding: 10px; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #00b894; background: linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1));">
+                            <input type="checkbox" class="export-field" value="week" checked style="width: 16px; height: 16px;">
+                            <span style="font-size: 0.9rem;">week</span>
+                        </label>
+                        <label class="export-field-label" style="display: flex; align-items: center; gap: 8px; padding: 10px; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #00b894; background: linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1));">
+                            <input type="checkbox" class="export-field" value="lectureVersion" checked style="width: 16px; height: 16px;">
+                            <span style="font-size: 0.9rem;">lectureVersion</span>
+                        </label>
+                        <label class="export-field-label" style="display: flex; align-items: center; gap: 8px; padding: 10px; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #00b894; background: linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1));">
+                            <input type="checkbox" class="export-field" value="description" checked style="width: 16px; height: 16px;">
+                            <span style="font-size: 0.9rem;">description</span>
+                        </label>
+                        <label class="export-field-label" style="display: flex; align-items: center; gap: 8px; padding: 10px; background: white; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #00b894; background: linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1));">
+                            <input type="checkbox" class="export-field" value="visible_in_months" checked style="width: 16px; height: 16px;">
+                            <span style="font-size: 0.9rem;">visible_in_months</span>
+                        </label>
+                    </div>
+                    <div style="margin-top: 15px; display: flex; gap: 10px;">
+                        <button onclick="selectAllFields()" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">
+                            <i class="fas fa-check-double"></i> Chọn tất cả
+                        </button>
+                        <button onclick="deselectAllFields()" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">
+                            <i class="fas fa-times"></i> Bỏ chọn tất cả
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Filename Input -->
                 <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px;">
+                    <label style="font-weight: 600; color: #2d3436;">
+                        <i class="fas fa-file-signature"></i> Tên file:
+                    </label>
                     <input type="text" id="customFilename" placeholder="Nhập tên file (tùy chọn)" style="padding: 14px 18px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 0.95rem; background: #f8f9fa; transition: all 0.3s ease;">
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                         <div class="filename-suggestion" onclick="setFilename('khoi_<?=$khoi?>_bai_giang')">
                             <i class="fas fa-file-alt"></i> khoi_<?=$khoi?>_bai_giang
                         </div>
+
+                         <div class="filename-suggestion" onclick="setFilename('structure')">
+                            <i class="fas fa-file-alt"></i>structure
+                        </div>
+
+                        <div class="filename-suggestion" onclick="setFilename('DVO_AKA_CACTUS')">
+                            <i class="fas fa-file-alt"></i>DVO_AKA_CACTUS
+                        </div>
+
+
                         <div class="filename-suggestion" onclick="setFilename('backup_khoi_<?=$khoi?>_<?=date('Y-m-d')?>')">
                             <i class="fas fa-file-alt"></i> backup_khoi_<?=$khoi?>_<?=date('Y-m-d')?>
                         </div>
                     </div>
                 </div>
+                
                 <div style="display: flex; justify-content: flex-end; gap: 12px;">
                     <button onclick="closeExportModal()" class="btn btn-secondary">
                         <i class="fas fa-times"></i> Hủy
@@ -887,17 +1090,17 @@ $filteredCount = count($filteredLectures);
                 <?php
                 $messages = [
                     'added' => 'Đã thêm bài giảng mới!',
-                    'updated' => 'Đã cập nhật bài giảng!',
+                    'updated' => 'Đã cập nhật bài giảng! (dateVersion tự động cập nhật)',
                     'deleted' => 'Đã xóa bài giảng!',
-                    'month_updated' => 'Đã cập nhật tháng!',
-                    'week_updated' => 'Đã cập nhật tuần!',
-                    'index_updated' => 'Đã cập nhật vị trí!',
-                    'title_updated' => 'Đã cập nhật tên!',
-                    'description_updated' => 'Đã cập nhật mô tả!',
-                    'visible_updated' => 'Đã cập nhật hiển thị thêm ở các tháng khác!',
-                    'bulk_visible_updated' => 'Đã cập nhật visible_in_months cho TẤT CẢ bài giảng!',
+                    'month_updated' => 'Đã cập nhật tháng! (dateVersion tự động cập nhật)',
+                    'week_updated' => 'Đã cập nhật tuần! (dateVersion tự động cập nhật)',
+                    'index_updated' => 'Đã cập nhật vị trí! (dateVersion tự động cập nhật)',
+                    'title_updated' => 'Đã cập nhật tên! (dateVersion tự động cập nhật)',
+                    'description_updated' => 'Đã cập nhật mô tả! (dateVersion tự động cập nhật)',
+                    'visible_updated' => 'Đã cập nhật hiển thị thêm ở các tháng khác! (dateVersion tự động cập nhật)',
+                    'bulk_visible_updated' => 'Đã cập nhật visible_in_months cho TẤT CẢ bài giảng! (dateVersion tự động cập nhật)',
                     'bulk_visible_empty' => 'Vui lòng nhập các tháng (VD: 8,9,10)!',
-                    'visible_reset' => 'Đã reset visible_in_months về như cũ!',
+                    'visible_reset' => 'Đã reset visible_in_months về như cũ! (dateVersion tự động cập nhật)',
                     'cleaned' => 'Đã làm sạch file JSON!',
                     'error' => 'Có lỗi xảy ra!',
                     'delete_error' => 'Lỗi khi xóa!',
@@ -912,7 +1115,6 @@ $filteredCount = count($filteredLectures);
         <div class="controls">
             <h3><i class="fas fa-filter"></i> Bộ lọc và sắp xếp</h3>
             
-            <!-- Phần lọc và sắp xếp -->
             <form method="get">
                 <input type="hidden" name="khoi" value="<?=$khoi?>">
                 <div class="control-grid">
@@ -926,6 +1128,7 @@ $filteredCount = count($filteredLectures);
                             <option value="title" <?= $sortBy === 'title' ? 'selected' : '' ?>>Tiêu đề</option>
                         </select>
                     </div>
+                    
                     <div class="form-group">
                         <label for="filter_month"><i class="fas fa-calendar"></i> Lọc tháng:</label>
                         <select id="filter_month" name="filter_month" onchange="this.form.submit()">
@@ -937,6 +1140,7 @@ $filteredCount = count($filteredLectures);
                             <?php endforeach; ?>
                         </select>
                     </div>
+
                     <div class="form-group">
                         <label for="filter_week"><i class="fas fa-calendar-week"></i> Lọc tuần:</label>
                         <select id="filter_week" name="filter_week" onchange="this.form.submit()">
@@ -948,6 +1152,7 @@ $filteredCount = count($filteredLectures);
                             <?php endforeach; ?>
                         </select>
                     </div>
+                    
                     <div class="form-group">
                         <label for="search"><i class="fas fa-search"></i> Tìm kiếm:</label>
                         <input type="text" id="search" name="search" value="<?=htmlspecialchars($searchText)?>" placeholder="Tìm tiêu đề/mô tả..." onkeyup="if(event.keyCode==13)this.form.submit()">
@@ -961,16 +1166,18 @@ $filteredCount = count($filteredLectures);
                     <button type="button" onclick="showExportModal()" class="btn btn-primary">
                         <i class="fas fa-download"></i> Xuất file JSON
                     </button>
+                                        <button type="button" onclick="resetFilters()" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Làm mới bộ lọc
+                    </button>
                     <a href="?khoi=<?=$khoi?>&clean=1" onclick="return confirm('Xác nhận làm sạch file JSON? (Chỉ giữ khoi và structure)')" class="btn btn-secondary">
                         <i class="fas fa-broom"></i> Làm sạch file
                     </a>
                 </div>
             </form>
             
-            <!-- CHỨC NĂNG MỚI: Cập nhật hàng loạt visible_in_months -->
             <div style="margin-top: 30px; padding-top: 30px; border-top: 2px solid rgba(255,255,255,0.25);">
                 <h4 style="color: white; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; font-size: 1.15rem;">
-                    <i class="fas fa-layer-group"></i> 
+                    <i class="fas fa-layer-group"></i>
                     <span>Cập nhật hàng loạt <code style="background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 5px; font-size: 0.9em;">visible_in_months</code></span>
                 </h4>
                 
@@ -978,12 +1185,12 @@ $filteredCount = count($filteredLectures);
                     <div style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 25px; border: 1px solid rgba(255,255,255,0.2);">
                         <div class="form-group" style="margin-bottom: 20px;">
                             <label style="color: rgba(255,255,255,0.95); font-size: 1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
-                                <i class="fas fa-calendar-check"></i> 
+                                <i class="fas fa-calendar-check"></i>
                                 <strong>Các tháng hiển thị cho TẤT CẢ bài giảng:</strong>
                             </label>
-                            <input type="text" 
-                                   name="bulk_visible_months" 
-                                   placeholder="Ví dụ: 8,9,10" 
+                            <input type="text"
+                                   name="bulk_visible_months"
+                                   placeholder="Ví dụ: 8,9,10"
                                    style="padding: 14px 18px; border: 2px solid rgba(255,255,255,0.3); border-radius: 12px; background: rgba(255,255,255,0.95); color: #333; font-size: 1rem; width: 100%; transition: all 0.3s ease;"
                                    onfocus="this.style.borderColor='#00b894'; this.style.background='white';"
                                    onblur="this.style.borderColor='rgba(255,255,255,0.3)'; this.style.background='rgba(255,255,255,0.95)';">
@@ -993,7 +1200,8 @@ $filteredCount = count($filteredLectures);
                                     <i class="fas fa-info-circle" style="margin-top: 2px;"></i>
                                     <span>
                                         <strong>Hướng dẫn:</strong> Nhập các số tháng từ 1-12, phân cách bằng dấu phẩy.<br>
-                                        <strong>Ví dụ:</strong> <code style="background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px;">8,9,10</code> → Tất cả bài sẽ có <code style="background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px;">"visible_in_months": [8,9,10]</code>
+                                        <strong>Ví dụ:</strong> <code style="background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px;">8,9,10</code> → Tất cả bài sẽ có <code style="background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px;">"visible_in_months": [8,9,10]</code><br>
+                                        <strong style="color: #ffffffff;">✨ dateVersion sẽ tự động cập nhật cho TẤT CẢ bài!</strong>
                                     </span>
                                 </small>
                             </div>
@@ -1004,10 +1212,10 @@ $filteredCount = count($filteredLectures);
                                 <i class="fas fa-check-double"></i> Áp dụng cho tất cả
                             </button>
                             <a href="upload_json.php?khoi=<?=$khoi?>" class="btn btn-primary">
-    <i class="fas fa-upload"></i> Upload/Thay đổi JSON
-</a>
-                            <button type="submit" name="reset_visible_months" class="btn" style="background: linear-gradient(135deg, #e17055, #d63031); color: white; padding: 12px 24px; font-size: 1rem;" 
-                                    onclick="return confirm('⚠️ Xác nhận xóa visible_in_months khỏi TẤT CẢ bài giảng?\n\nSau khi reset, tất cả bài sẽ không có trường visible_in_months.')">
+                                <i class="fas fa-upload"></i> Upload/Thay đổi JSON
+                            </a>
+                            <button type="submit" name="reset_visible_months" class="btn" style="background: linear-gradient(135deg, #e17055, #d63031); color: white; padding: 12px 24px; font-size: 1rem;"
+                                    onclick="return confirm('⚠️ Xác nhận xóa visible_in_months khỏi TẤT CẢ bài giảng?\n\nSau khi reset, tất cả bài sẽ không có trường visible_in_months.\n\n✨ dateVersion sẽ tự động cập nhật cho TẤT CẢ bài!')">
                                 <i class="fas fa-undo"></i> Reset về như cũ
                             </button>
                         </div>
@@ -1091,9 +1299,9 @@ $filteredCount = count($filteredLectures);
                                     <label>
                                         <i class="fas fa-sort-numeric-up"></i> Vị trí mới:
                                     </label>
-                                    <input type="number" 
-                                           name="new_index" 
-                                           min="1" 
+                                    <input type="number"
+                                           name="new_index"
+                                           min="1"
                                            max="<?=$totalLectures?>"
                                            value="<?=$lecture['index']?>"
                                            style="width: 100px; font-weight: 600;"
@@ -1109,7 +1317,7 @@ $filteredCount = count($filteredLectures);
                                     </button>
                                 </form>
                                 <div class="quick-info">
-                                    <i class="fas fa-info-circle"></i> Tự động sắp xếp: Các bài giảng khác sẽ tự động được đẩy lên/xuống để tránh trùng lặp index
+                                    <i class="fas fa-info-circle"></i> Tự động sắp xếp: Các bài giảng khác sẽ tự động được đẩy lên/xuống để tránh trùng lặp index. <strong style="color: #00b894;">✨ dateVersion tự động cập nhật!</strong>
                                 </div>
                             </div>
 
@@ -1122,7 +1330,7 @@ $filteredCount = count($filteredLectures);
                                         <label style="font-weight: 600; color: #2d3436;">
                                             <i class="fas fa-calendar"></i> Tháng:
                                         </label>
-                                        <select name="new_month" style="padding: 10px 14px; border: 2px solid #dfe6e9; border-radius: 8px; font-size: 0.95rem; grid-column: 2 / 5; border-color: #00b894; ">
+                                        <select name="new_month" style="padding: 10px 14px; border: 2px solid #dfe6e9; border-radius: 8px; font-size: 0.95rem; grid-column: 2 / 5; border-color: #00b894;">
                                             <?php foreach($months as $num => $name): ?>
                                                 <option value="<?=$num?>" <?=($lecture['original_month'] ?? $defaultMonth) == $num ? 'selected' : ''?>>
                                                     <?=$name?> <?=isset($monthCounts[$num]) ? '('.$monthCounts[$num].' bài)' : ''?>
@@ -1133,9 +1341,9 @@ $filteredCount = count($filteredLectures);
                                         <label style="font-weight: 600; color: #2d3436;">
                                             <i class="fas fa-calendar-week"></i> Tuần:
                                         </label>
-                                        <input type="number" 
-                                               name="new_week" 
-                                               min="1" 
+                                        <input type="number"
+                                               name="new_week"
+                                               min="1"
                                                max="52"
                                                value="<?=$lecture['week']?>"
                                                style="padding: 10px 14px; border: 2px solid #dfe6e9; border-radius: 8px; font-size: 0.95rem; width: 100px;"
@@ -1149,6 +1357,9 @@ $filteredCount = count($filteredLectures);
                                         </button>
                                     </form>
                                 </div>
+                                <div class="quick-info">
+                                    <i class="fas fa-magic"></i> <strong style="color: #00b894;">✨ dateVersion sẽ tự động cập nhật khi bạn lưu!</strong>
+                                </div>
                             </div>
 
                             <!-- Tab Title & Description -->
@@ -1160,8 +1371,8 @@ $filteredCount = count($filteredLectures);
                                         <label style="font-weight: 600; color: #2d3436;">
                                             <i class="fas fa-heading"></i> Tên:
                                         </label>
-                                        <input type="text" 
-                                               name="new_title" 
+                                        <input type="text"
+                                               name="new_title"
                                                value="<?=htmlspecialchars($lecture['title'])?>"
                                                placeholder="Nhập tên bài giảng..."
                                                style="padding: 10px 14px; border: 2px solid #dfe6e9; border-radius: 8px; font-size: 0.95rem; grid-column: 2 / 5;"
@@ -1170,8 +1381,8 @@ $filteredCount = count($filteredLectures);
                                         <label style="font-weight: 600; color: #2d3436;">
                                             <i class="fas fa-align-left"></i> Mô tả:
                                         </label>
-                                        <input type="text" 
-                                               name="new_description" 
+                                        <input type="text"
+                                               name="new_description"
                                                value="<?=htmlspecialchars($lecture['description'] ?? '')?>"
                                                placeholder="Nhập mô tả chi tiết..."
                                                style="padding: 10px 14px; border: 2px solid #dfe6e9; border-radius: 8px; font-size: 0.95rem;">
@@ -1184,6 +1395,9 @@ $filteredCount = count($filteredLectures);
                                         </button>
                                     </form>
                                 </div>
+                                <div class="quick-info">
+                                    <i class="fas fa-magic"></i> <strong style="color: #00b894;">✨ dateVersion sẽ tự động cập nhật khi bạn lưu!</strong>
+                                </div>
                             </div>
 
                             <!-- Tab Visible Months -->
@@ -1193,10 +1407,10 @@ $filteredCount = count($filteredLectures);
                                     <div class="months-grid">
                                         <?php for($m = 1; $m <= 12; $m++): ?>
                                         <div>
-                                            <input type="checkbox" 
-                                                   class="month-checkbox" 
-                                                   id="quick_month_<?=$lecture['id']?>_<?=$m?>" 
-                                                   name="visible_months[]" 
+                                            <input type="checkbox"
+                                                   class="month-checkbox"
+                                                   id="quick_month_<?=$lecture['id']?>_<?=$m?>"
+                                                   name="visible_months[]"
                                                    value="<?=$m?>"
                                                    <?= in_array($m, $lecture["visible_in_months"] ?? [$lecture["original_month"] ?? $defaultMonth]) ? 'checked' : '' ?>>
                                             <label for="quick_month_<?=$lecture['id']?>_<?=$m?>" class="month-label">
@@ -1216,7 +1430,7 @@ $filteredCount = count($filteredLectures);
                                     </div>
                                 </form>
                                 <div class="quick-info">
-                                    <i class="fas fa-info-circle"></i> Chọn các tháng bổ sung mà bạn muốn bài giảng này xuất hiện. Tháng gốc sẽ tự động được bao gồm.
+                                    <i class="fas fa-info-circle"></i> Chọn các tháng bổ sung mà bạn muốn bài giảng này xuất hiện. Tháng gốc sẽ tự động được bao gồm. <strong style="color: #00b894;">✨ dateVersion tự động cập nhật!</strong>
                                 </div>
                             </div>
                         </div>
@@ -1467,7 +1681,23 @@ $filteredCount = count($filteredLectures);
 
         function exportWithCustomName() {
             const filename = document.getElementById('customFilename').value.trim();
-            const exportUrl = `?khoi=<?=$khoi?>&export=1` + (filename ? `&filename=${encodeURIComponent(filename)}` : '');
+            const exportMode = document.querySelector('input[name="exportMode"]:checked').value;
+            
+            let exportUrl = `?khoi=<?=$khoi?>&export=1&export_mode=${exportMode}`;
+            
+            if (filename) {
+                exportUrl += `&filename=${encodeURIComponent(filename)}`;
+            }
+            
+            // Add selected fields for custom mode
+            if (exportMode === 'custom') {
+                const selectedFields = Array.from(document.querySelectorAll('.export-field:checked'))
+                    .map(cb => cb.value);
+                
+                if (selectedFields.length > 0) {
+                    exportUrl += `&fields=${encodeURIComponent(selectedFields.join(','))}`;
+                }
+            }
             
             const btn = document.querySelector('#exportModal .btn-primary');
             const originalText = btn.innerHTML;
@@ -1482,7 +1712,27 @@ $filteredCount = count($filteredLectures);
                 closeExportModal();
             }, 2000);
         }
+        // ... toàn bộ code JS hiện tại của bạn ...
 
+    // THÊM HÀM NÀY VÀO ĐÂY
+    function resetFilters() {
+        // Xóa các param khỏi URL nhưng giữ lại ?khoi=
+        const url = new URL(window.location);
+        url.searchParams.delete('sort');
+        url.searchParams.delete('filter_month');
+        url.searchParams.delete('filter_week');
+        url.searchParams.delete('search');
+        url.searchParams.delete('msg'); // optional: xóa luôn thông báo
+
+        // Xóa bộ lọc lưu trong sessionStorage
+        const khoi = url.searchParams.get('khoi');
+        if (khoi) {
+            sessionStorage.removeItem(`filters_khoi_${khoi}`);
+        }
+
+        // Reload trang với URL sạch
+        window.location.href = url.toString();
+    }
         document.addEventListener('click', function(e) {
             const modal = document.getElementById('exportModal');
             if (e.target === modal) {
@@ -1623,7 +1873,74 @@ $filteredCount = count($filteredLectures);
             addButton.setAttribute('href', href);
         }
 
-        console.log('✅ Manager with Bulk visible_in_months update loaded successfully');
+        console.log('✅ Manager with AUTO dateVersion update loaded successfully');
+        console.log('✨ dateVersion will be automatically updated on ANY change!');
+        
+        // Export mode toggle
+        document.querySelectorAll('input[name="exportMode"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const customSection = document.getElementById('customFieldsSection');
+                const fullLabel = document.getElementById('exportModeFullLabel');
+                const customLabel = document.getElementById('exportModeCustomLabel');
+                
+                if (this.value === 'custom') {
+                    customSection.style.display = 'block';
+                    customLabel.style.background = 'linear-gradient(135deg, #00b894, #00cec9)';
+                    customLabel.style.color = 'white';
+                    customLabel.style.borderColor = '#00b894';
+                    fullLabel.style.background = '#f8f9fa';
+                    fullLabel.style.color = '#2d3436';
+                    fullLabel.style.borderColor = '#e9ecef';
+                } else {
+                    customSection.style.display = 'none';
+                    fullLabel.style.background = 'linear-gradient(135deg, #00b894, #00cec9)';
+                    fullLabel.style.color = 'white';
+                    fullLabel.style.borderColor = '#00b894';
+                    customLabel.style.background = '#f8f9fa';
+                    customLabel.style.color = '#2d3436';
+                    customLabel.style.borderColor = '#e9ecef';
+                }
+            });
+        });
+        
+        // Field checkbox hover effects
+        document.querySelectorAll('.export-field').forEach(checkbox => {
+            const label = checkbox.closest('label');
+            
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    label.style.borderColor = '#00b894';
+                    label.style.background = 'linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1))';
+                } else {
+                    label.style.borderColor = '#e9ecef';
+                    label.style.background = 'white';
+                }
+            });
+            
+            // Initialize checked state
+            if (checkbox.checked) {
+                label.style.borderColor = '#00b894';
+                label.style.background = 'linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1))';
+            }
+        });
+        
+        window.selectAllFields = function() {
+            document.querySelectorAll('.export-field:not(:disabled)').forEach(cb => {
+                cb.checked = true;
+                const label = cb.closest('label');
+                label.style.borderColor = '#00b894';
+                label.style.background = 'linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,206,201,0.1))';
+            });
+        }
+        
+        window.deselectAllFields = function() {
+            document.querySelectorAll('.export-field:not(:disabled)').forEach(cb => {
+                cb.checked = false;
+                const label = cb.closest('label');
+                label.style.borderColor = '#e9ecef';
+                label.style.background = 'white';
+            });
+        }
     </script>
 </body>
 </html>

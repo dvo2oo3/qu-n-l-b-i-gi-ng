@@ -1,5 +1,6 @@
 <?php
 // ===== KHỞI TẠO VÀ VALIDATE =====
+date_default_timezone_set('Asia/Ho_Chi_Minh'); // Giờ Việt Nam UTC+7
 $khoi = isset($_GET['khoi']) ? intval($_GET['khoi']) : 0;
 $msg = $_GET['msg'] ?? '';
 $error = '';
@@ -46,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['json_file'])) {
         }
         else {
             // Tạo backup trước khi thay thế
-            $backupFile = __DIR__ . "/khoi_$khoi/structure_backup_" . date('Y-m-d_H-i-s') . ".json";
+            $backupFile = __DIR__ . "/khoi_$khoi/structure_backup_" . date('Ymd_His') . ".json";
             copy($file, $backupFile);
             
             // Đảm bảo có trường khoi
@@ -65,6 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['json_file'])) {
             
             // Lưu file mới
             if (file_put_contents($file, json_encode($newData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE))) {
+                // FIXED: Redirect đơn giản, không giữ filter params
                 header("Location: ?khoi=$khoi&msg=uploaded");
                 exit;
             } else {
@@ -81,38 +83,55 @@ if (isset($_GET['restore'])) {
     if (file_exists($backupFile)) {
         $backupData = json_decode(file_get_contents($backupFile), true);
         
-        if ($backupData && isset($backupData['structure'])) {
+        // FIXED: Validate backup data đầy đủ hơn
+        if (!$backupData) {
+            $error = 'Không thể đọc file backup!';
+        }
+        elseif (json_last_error() !== JSON_ERROR_NONE) {
+            $error = 'File backup không phải JSON hợp lệ!';
+        }
+        elseif (!isset($backupData['structure']) || !is_array($backupData['structure'])) {
+            $error = 'File backup thiếu trường "structure"!';
+        }
+        else {
             // Tạo backup của file hiện tại trước khi restore
-            $currentBackup = __DIR__ . "/khoi_$khoi/structure_before_restore_" . date('Y-m-d_H-i-s') . ".json";
+            $currentBackup = __DIR__ . "/khoi_$khoi/structure_before_restore_" . date('Ymd_His') . ".json";
             copy($file, $currentBackup);
+            
+            // Đảm bảo có khoi field
+            $backupData['khoi'] = $khoi;
             
             // Restore
             if (file_put_contents($file, json_encode($backupData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE))) {
+                // FIXED: Redirect đơn giản
                 header("Location: ?khoi=$khoi&msg=restored");
                 exit;
             } else {
                 $error = 'Không thể restore file!';
             }
-        } else {
-            $error = 'File backup không hợp lệ!';
         }
     } else {
         $error = 'File backup không tồn tại!';
     }
 }
 
-// ===== XỬ LÝ XÓA BACKUP =====
-if (isset($_GET['delete_backup'])) {
-    $backupFile = __DIR__ . "/khoi_$khoi/" . basename($_GET['delete_backup']);
+// ===== XỬ LÝ XÓA BACKUP VIA AJAX =====
+if (isset($_POST['ajax_delete_backup'])) {
+    header('Content-Type: application/json');
     
-    if (file_exists($backupFile) && strpos(basename($backupFile), 'structure_backup_') === 0) {
+    $backupName = basename($_POST['ajax_delete_backup']);
+    $backupFile = __DIR__ . "/khoi_$khoi/" . $backupName;
+    
+    if (file_exists($backupFile) && (strpos($backupName, 'structure_backup_') === 0 || strpos($backupName, 'structure_before_restore_') === 0)) {
         if (unlink($backupFile)) {
-            header("Location: ?khoi=$khoi&msg=backup_deleted");
-            exit;
+            echo json_encode(['success' => true, 'message' => 'Đã xóa file backup!']);
         } else {
-            $error = 'Không thể xóa file backup!';
+            echo json_encode(['success' => false, 'message' => 'Không thể xóa file backup!']);
         }
+    } else {
+        echo json_encode(['success' => false, 'message' => 'File không tồn tại hoặc không hợp lệ!']);
     }
+    exit;
 }
 
 // ===== LẤY DANH SÁCH BACKUP =====
@@ -144,32 +163,6 @@ function formatBytes($bytes) {
         return number_format($bytes / 1024, 2) . ' KB';
     }
     return $bytes . ' B';
-}
-
-function buildRedirectUrl($khoi, $msg = '') {
-    $baseUrl = "manager.php?khoi=$khoi";
-    
-    if ($msg) {
-        $baseUrl .= "&msg=" . urlencode($msg);
-    }
-    
-    if (isset($_SERVER['HTTP_REFERER'])) {
-        $refererUrl = $_SERVER['HTTP_REFERER'];
-        $parsedUrl = parse_url($refererUrl);
-        
-        if (isset($parsedUrl['query'])) {
-            parse_str($parsedUrl['query'], $queryParams);
-            
-            $filterParams = ['sort', 'filter_month', 'filter_week', 'search'];
-            foreach ($filterParams as $param) {
-                if (isset($queryParams[$param]) && $queryParams[$param] !== '' && $queryParams[$param] !== '0') {
-                    $baseUrl .= "&" . $param . "=" . urlencode($queryParams[$param]);
-                }
-            }
-        }
-    }
-    
-    return $baseUrl;
 }
 ?>
 <!DOCTYPE html>
@@ -494,8 +487,7 @@ function buildRedirectUrl($khoi, $msg = '') {
 <body>
     <div class="container">
         <div class="header">
-            <?php $backUrl = buildRedirectUrl($khoi); ?>
-            <a href="<?=htmlspecialchars($backUrl)?>" class="back-btn">
+            <a href="manager.php?khoi=<?=$khoi?>" class="back-btn">
                 <i class="fas fa-arrow-left"></i> Quay lại danh sách
             </a>
             <h1>
@@ -598,7 +590,7 @@ function buildRedirectUrl($khoi, $msg = '') {
                 </div>
 
                 <div style="display: flex; gap: 15px; justify-content: flex-end; margin-top: 30px;">
-                    <a href="?khoi=<?=$khoi?>" class="btn btn-secondary">
+                    <a href="manager.php?khoi=<?=$khoi?>" class="btn btn-secondary">
                         <i class="fas fa-times"></i> Hủy bỏ
                     </a>
                     <button type="submit" class="btn btn-primary" id="uploadBtn" disabled>
@@ -630,7 +622,7 @@ function buildRedirectUrl($khoi, $msg = '') {
                                     <?=htmlspecialchars($backup['name'])?>
                                 </h4>
                                 <div class="meta">
-                                    <span><i class="fas fa-clock"></i> <?=date('d/m/Y H:i:s', $backup['time'])?></span>
+                                    <span><i class="fas fa-clock"></i> <?=date('d/m/Y - H:i:s', $backup['time'])?></span>
                                     <span><i class="fas fa-hdd"></i> <?=formatBytes($backup['size'])?></span>
                                 </div>
                             </div>
@@ -640,11 +632,10 @@ function buildRedirectUrl($khoi, $msg = '') {
                                    onclick="return confirm('Xác nhận restore từ backup này?\n\nFile hiện tại sẽ được backup trước khi restore.')">
                                     <i class="fas fa-undo"></i> Restore
                                 </a>
-                                <a href="?khoi=<?=$khoi?>&delete_backup=<?=urlencode($backup['name'])?>" 
-                                   class="btn btn-danger btn-small"
-                                   onclick="return confirm('Xác nhận xóa file backup này?\n\nHành động này không thể hoàn tác!')">
+                                <button class="btn btn-danger btn-small delete-backup-btn"
+                                        data-backup="<?=htmlspecialchars($backup['name'])?>">
                                     <i class="fas fa-trash"></i> Xóa
-                                </a>
+                                </button>
                             </div>
                         </div>
                     <?php endforeach; ?>
@@ -735,6 +726,101 @@ function buildRedirectUrl($khoi, $msg = '') {
                 setTimeout(() => alert.remove(), 500);
             });
         }, 5000);
+
+        // AJAX Delete Backup
+        document.querySelectorAll('.delete-backup-btn').forEach(btn => {
+            btn.addEventListener('click', async function() {
+                const backupName = this.dataset.backup;
+                
+                if (!confirm('⚠️ Xác nhận xóa file backup này?\n\n' + backupName + '\n\nHành động này không thể hoàn tác!')) {
+                    return;
+                }
+
+                const backupItem = this.closest('.backup-item');
+                const originalContent = backupItem.innerHTML;
+                
+                // Show loading state
+                this.disabled = true;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang xóa...';
+
+                try {
+                    const formData = new FormData();
+                    formData.append('ajax_delete_backup', backupName);
+
+                    const response = await fetch(window.location.href, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        // Fade out and remove
+                        backupItem.style.transition = 'all 0.4s ease';
+                        backupItem.style.opacity = '0';
+                        backupItem.style.transform = 'translateX(-30px)';
+                        
+                        setTimeout(() => {
+                            backupItem.remove();
+                            
+                            // Check if list is empty
+                            const backupList = document.querySelector('.backup-list');
+                            if (backupList && backupList.children.length === 0) {
+                                backupList.innerHTML = `
+                                    <div class="empty-state">
+                                        <i class="fas fa-folder-open"></i>
+                                        <h3>Chưa có file backup nào</h3>
+                                        <p>Các file backup sẽ được tạo tự động khi bạn upload JSON mới</p>
+                                    </div>
+                                `;
+                            }
+                            
+                            // Update count in title
+                            const titleCount = document.querySelector('.section-title');
+                            if (titleCount) {
+                                const currentCount = parseInt(titleCount.textContent.match(/\((\d+)\)/)[1]);
+                                titleCount.innerHTML = titleCount.innerHTML.replace(/\(\d+\)/, `(${currentCount - 1})`);
+                            }
+                        }, 400);
+
+                        // Show success message
+                        showAlert('success', 'check-circle', result.message);
+                    } else {
+                        throw new Error(result.message);
+                    }
+                } catch (error) {
+                    console.error('Delete error:', error);
+                    showAlert('error', 'exclamation-triangle', error.message || 'Có lỗi xảy ra khi xóa file!');
+                    
+                    // Restore button
+                    this.disabled = false;
+                    backupItem.innerHTML = originalContent;
+                    
+                    // Re-attach event listener
+                    backupItem.querySelector('.delete-backup-btn').addEventListener('click', arguments.callee);
+                }
+            });
+        });
+
+        function showAlert(type, icon, message) {
+            const alert = document.createElement('div');
+            alert.className = `alert ${type}`;
+            alert.innerHTML = `
+                <i class="fas fa-${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            const container = document.querySelector('.container');
+            const header = document.querySelector('.header');
+            header.after(alert);
+
+            setTimeout(() => {
+                alert.style.transition = 'all 0.5s ease';
+                alert.style.opacity = '0';
+                alert.style.transform = 'translateX(-20px)';
+                setTimeout(() => alert.remove(), 500);
+            }, 3000);
+        }
 
         console.log('✅ Upload JSON manager loaded successfully');
     </script>

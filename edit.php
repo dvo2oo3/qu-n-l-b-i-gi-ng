@@ -159,6 +159,17 @@ function buildRedirectUrl($khoi, $msg = '') {
     return $baseUrl;
 }
 
+// ===== ✅ HÀM MỚI: TỰ ĐỘNG CẬP NHẬT DATEVERSION =====
+function autoUpdateDateVersion(&$lecture) {
+    if (!isset($lecture['content'])) {
+        $lecture['content'] = [];
+    }
+    // thời gian
+    // $lecture['content']['dateVersion'] = date('Y-m-d');
+    date_default_timezone_set('Asia/Ho_Chi_Minh');
+    $lecture['content']['dateVersion'] = date('Y-m-d H:i:s');
+}
+
 // ===== TÌM GIẢNG =====
 $result = findLectureByIndex($lectures, $id);
 if(!$result) {
@@ -168,7 +179,7 @@ if(!$result) {
 $target = &$result['lecture'];
 $arrayIndex = $result['arrayIndex'];
 
-// ===== Xử Lý XÓA =====
+// ===== Xử LÝ XÓA =====
 if ($action === 'delete') {
     if ($_SERVER["REQUEST_METHOD"] === "POST" && $_POST['confirm_delete'] === 'yes') {
         array_splice($lectures, $arrayIndex, 1);
@@ -183,7 +194,7 @@ if ($action === 'delete') {
     }
 }
 
-// ===== Xử Lý CẬP NHẬT - CÓ TỰ ĐỘNG ĐẨY INDEX =====
+// ===== Xử LÝ CẬP NHẬT - CÓ TỰ ĐỘNG ĐẨY INDEX =====
 if ($action === 'edit' && $_SERVER["REQUEST_METHOD"] === "POST") {
     $inputData = [
         'title' => trim($_POST["title"]),
@@ -207,7 +218,7 @@ if ($action === 'edit' && $_SERVER["REQUEST_METHOD"] === "POST") {
         $oldIndex = $target['index'];
         $newIndex = $inputData['index'];
         
-        // ===== XỬ LÝ THAY ĐỔI INDEX - TỰ ĐỘNG ĐẨY CÁC BÀI KHÁC =====
+        // ===== Xử LÝ THAY ĐỔI INDEX - TỰ ĐỘNG ĐẨY CÁC BÀI KHÁC =====
         if ($oldIndex != $newIndex) {
             // Trường hợp 1: Di chuyển LÊN (index giảm)
             // Ví dụ: từ index 50 -> 30
@@ -252,43 +263,57 @@ if ($action === 'edit' && $_SERVER["REQUEST_METHOD"] === "POST") {
         $files = $target["content"]["files"] ?? [];
         
         $fileMode = $inputData['file_mode'];
-        $hasCustomChange = !empty($inputData['custom_files']['zip']) || 
-                           !empty($inputData['custom_files']['hd_zip']) || 
-                           !empty($inputData['custom_files']['png']);
         
-        if ($fileMode === 'custom' && $hasCustomChange) {
-            $files[0] = !empty($inputData['custom_files']['zip']) 
-                ? $inputData['custom_files']['zip'] 
-                : $files[0];
-            $files[1] = !empty($inputData['custom_files']['hd_zip']) 
-                ? $inputData['custom_files']['hd_zip'] 
-                : $files[1];
-            $files[2] = !empty($inputData['custom_files']['png']) 
-                ? $inputData['custom_files']['png'] 
-                : $files[2];
+        // ===== XỬ LÝ CHẾ ĐỘ AUTO =====
+        if ($fileMode === 'auto') {
+            // Lấy tên base từ form hoặc dùng title
+            $fileBaseName = isset($_POST['file_base_name']) ? trim($_POST['file_base_name']) : '';
+            
+            if (empty($fileBaseName)) {
+                // Dùng title làm tên file
+                $fileBaseName = generateFileNameFromText($inputData['title']);
+            }
+            
+            // Tạo tên file tự động
+            $files[0] = $fileBaseName . '.zip';
+            $files[1] = $fileBaseName . '_hd.zip';
+            $files[2] = $fileBaseName . '.png';
         }
-        // Nếu ở auto, không thay đổi files
+        // ===== XỬ LÝ CHẾ ĐỘ CUSTOM =====
+        else if ($fileMode === 'custom') {
+            $hasCustomChange = !empty($inputData['custom_files']['zip']) || 
+                               !empty($inputData['custom_files']['hd_zip']) || 
+                               !empty($inputData['custom_files']['png']);
+            
+            if ($hasCustomChange) {
+                // Chỉ cập nhật những file được điền
+                if (!empty($inputData['custom_files']['zip'])) {
+                    $files[0] = $inputData['custom_files']['zip'];
+                }
+                if (!empty($inputData['custom_files']['hd_zip'])) {
+                    $files[1] = $inputData['custom_files']['hd_zip'];
+                }
+                if (!empty($inputData['custom_files']['png'])) {
+                    $files[2] = $inputData['custom_files']['png'];
+                }
+            }
+            // Nếu không có thay đổi, giữ nguyên files cũ
+        }
         
         $target["content"]["files"] = $files;
         
-        // if (!isset($target["visible_in_months"])) {
-        //     $target["visible_in_months"] = [$inputData['month']];
-        // } 
-        // else {
-        //     if (!in_array($inputData['month'], $target["visible_in_months"])) {
-        //         $target["visible_in_months"] = array_unique(array_merge($target["visible_in_months"], [$inputData['month']]));
-        //     }
-        // }
-        
         // Giữ nguyên visible_in_months, không tự động thêm tháng
-if (!isset($target["visible_in_months"])) {
-    $target["visible_in_months"] = [$inputData['month']];
-}
-// Không làm gì nếu visible_in_months đã tồn tại
+        if (!isset($target["visible_in_months"])) {
+            $target["visible_in_months"] = [$inputData['month']];
+        }
+        // Không làm gì nếu visible_in_months đã tồn tại
 
         if (!isset($target["lectureVersion"])) {
             $target["lectureVersion"] = "1.0";
         }
+        
+        // ✅ TỰ ĐỘNG CẬP NHẬT DATEVERSION KHI CHỈNH SỬA
+        autoUpdateDateVersion($target);
         
         // Sắp xếp lại mảng theo index sau khi thay đổi
         if ($oldIndex != $newIndex) {
@@ -305,28 +330,6 @@ if (!isset($target["visible_in_months"])) {
         }
     }
 }
-
-// // Xử lý cập nhật visible_in_months
-// if (isset($_POST['update_visible_months'])) {
-//     $visibleMonths = isset($_POST['visible_months']) ? array_map('intval', $_POST['visible_months']) : [];
-//     $visibleMonths = array_filter($visibleMonths, function($m) { return $m >= 1 && $m <= 12; });
-//     $visibleMonths = array_unique($visibleMonths);
-//     sort($visibleMonths);
-    
-//     if (!empty($visibleMonths)) {
-//         $target['visible_in_months'] = array_values($visibleMonths);
-//     } else {
-//         unset($target['visible_in_months']);
-//     }
-    
-//     $saveData = ['khoi' => $khoi, 'structure' => $lectures];
-//     if (file_put_contents($file, json_encode($saveData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE))) {
-//         header("Location: ?khoi=$khoi&id=$id&msg=visible_updated");
-//         exit;
-//     } else {
-//         $error = "Không thể lưu file!";
-//     }
-// }
 
 // ===== CHUẨN BỊ DỮ LIỆU HIỂN THỊ =====
 $totalLectures = count($lectures);
@@ -383,6 +386,25 @@ $currentCustomFiles = [
             margin-bottom: 20px;
         }
         .back-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+        
+        /* ✅ Auto dateVersion Indicator */
+        .auto-dateversion-badge {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 184, 148, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(0, 184, 148, 0); }
+        }
+        
         .form-container {
             background: white;
             border-radius: 20px;
@@ -685,66 +707,6 @@ $currentCustomFiles = [
             .suggestion-item { flex-direction: column; align-items: flex-start; }
             .suggestion-label { min-width: auto; }
         }
-        .visible-months-section {
-            background: linear-gradient(135deg, #fff9e6, #ffffff);
-            border: 2px solid #f39c12;
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 25px;
-        }
-
-        .visible-months-section h4 {
-            color: #f39c12;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .months-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 12px;
-        }
-
-        .month-checkbox {
-            display: none;
-        }
-
-        .month-label {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 16px;
-            background: white;
-            border: 2px solid #e9ecef;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .month-label:hover {
-            border-color: #f39c12;
-            background: #fff9e6;
-            transform: translateY(-2px);
-        }
-
-        .month-checkbox:checked + .month-label {
-            background: linear-gradient(135deg, #f39c12, #e67e22);
-            color: white;
-            border-color: #f39c12;
-            box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
-        }
-
-        .month-checkbox:checked + .month-label i {
-            color: white;
-        }
-
-        .month-label i {
-            color: #f39c12;
-            font-size: 1.1rem;
-        }
     </style>
 </head>
 <body>
@@ -758,6 +720,10 @@ $currentCustomFiles = [
                 <i class="fas fa-<?= $action === 'delete' ? 'trash' : 'edit' ?>"></i> 
                 <?= $action === 'delete' ? 'Xóa' : 'Chỉnh sửa' ?> Bài giảng
             </h1>
+            <div class="auto-dateversion-badge">
+                <i class="fas fa-calendar-check"></i>
+                <span>✨ Tự động cập nhật dateVersion khi lưu</span>
+            </div>
         </div>
 
         <div class="form-container">
@@ -784,6 +750,12 @@ $currentCustomFiles = [
                         <span>Tháng:</span>
                         <span class="info-value"><?=getMonthName($target["original_month"] ?? $defaultMonth)?></span>
                     </div>
+                    <?php if (isset($target["content"]["dateVersion"])): ?>
+                    <div class="info-item">
+                        <span>DateVersion:</span>
+                        <span class="info-value"><?=$target["content"]["dateVersion"]?></span>
+                    </div>
+                    <?php endif; ?>
                 </div>
 
                 <div class="info-card stats-info">
@@ -854,8 +826,8 @@ $currentCustomFiles = [
                 <div class="feature-highlight">
                     <i class="fas fa-magic"></i>
                     <div>
-                        <h5>Tự động sắp xếp index thông minh</h5>
-                        <p>Bạn có thể chọn bất kỳ index nào (kể cả đã tồn tại). Các bài giảng khác sẽ tự động được đẩy lên/xuống để tránh trùng lặp.</p>
+                        <h5>Tự động sắp xếp index thông minh + Auto dateVersion</h5>
+                        <p>Bạn có thể chọn bất kỳ index nào (kể cả đã tồn tại). Các bài giảng khác sẽ tự động được đẩy lên/xuống để tránh trùng lặp. <strong>✨ dateVersion sẽ tự động cập nhật!</strong></p>
                     </div>
                 </div>
 
@@ -1381,9 +1353,10 @@ $currentCustomFiles = [
         updateFilePreview();
         updateSuggestedId();
 
-        console.log('✅ Edit system with auto-index loaded successfully');
+        console.log('✅ Edit system with auto-index and AUTO dateVersion loaded successfully');
         console.log('📊 Current Index:', <?=$target["index"]?>);
         console.log('🎯 Total Lectures:', <?=$totalLectures?>);
+        console.log('✨ dateVersion will be automatically updated on save!');
     </script>
 </body>
 </html>
